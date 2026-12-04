@@ -1,8 +1,8 @@
 # Pengujian Perangkat Lunak — PPDB SLB Sana Dharma (Kelompok 5)
 
-Repository resmi dokumentasi, skrip uji, dan bukti eksekusi nyata (*live testing*) aplikasi **PPDB SLB Sana Dharma** (`https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/`) untuk mata kuliah **Testing dan QA Perangkat Lunak** — Teknik Informatika, Universitas Pamulang, mengacu pada **ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*)**.
+Repository resmi dokumentasi, skrip uji, dan bukti eksekusi  aplikasi **PPDB SLB Sana Dharma** (`https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/`) untuk mata kuliah **Testing dan QA Perangkat Lunak** — Teknik Informatika, Universitas Pamulang, mengacu pada **ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*)**.
 
-> **Portal Web Laporan (GitHub Pages):** [`https://masgun01.github.io/Kelompok5-TestingQa/`](https://masgun01.github.io/Kelompok5-TestingQa/) *(buka juga lokal via [index.html](index.html))*  
+> **Portal Web Laporan (GitHub Pages):** [`https://masgun01.github.io/Kelompok5-TestingQa/`](https://masgun01.github.io/Kelompok5-TestingQa/)
 > **Laporan Lengkap 10 Bagian:** [LAPORAN_TESTING.md](LAPORAN_TESTING.md)
 
 ---
@@ -18,7 +18,6 @@ Repository resmi dokumentasi, skrip uji, dan bukti eksekusi nyata (*live testing
 | **TOTAL** | **39** | **37** | **34** | **3** | **2** | **43 file** |
 
 - **Bug Direproduksi:** **4 bug** (**3 Major**: `BUG-01`, `BUG-02`, `BUG-03`; **1 Minor**: `BUG-04`) + 3 temuan `DUGAAN (belum direproduksi)`.
-- **Status Rilis:** **Belum Memenuhi Kriteria Siap Rilis** (3 bug Major terbuka & UAT oleh pengguna nyata belum dijalankan).
 
 ---
 
@@ -36,7 +35,7 @@ Repository resmi dokumentasi, skrip uji, dan bukti eksekusi nyata (*live testing
 
 ```text
 Kelompok5-TestingQa/
-├── index.html                  # Portal Web QA siap hosting GitHub Pages
+
 ├── LAPORAN_TESTING.md          # Laporan utama 10 bagian (UNPAM + ISO 29119-5)
 ├── README.md                   # Panduan singkat & navigasi cepat
 ├── bagian-anggota/             # Ringkasan khusus per anggota (3 file)
@@ -84,10 +83,5 @@ export ADMIN_PASSWORD="ISI_PASSWORD_ADMIN"
 bash scripts/test_api.sh
 ```
 
----
 
-## Mengaktifkan Hosting GitHub Pages
-Repository ini sudah dilengkapi [`index.html`](index.html) dan `.nojekyll` sehingga langsung siap di-hosting gratis via GitHub Pages:
-1. Buka tab **Settings** → **Pages** di repository GitHub ini.
-2. Pada **Build and deployment**, pilih **Source: Deploy from a branch**, lalu pilih **Branch: `main`** dan folder **`/ (root)`**, klik **Save**.
-3. Tunggu ±1 menit, portal laporan akan langsung aktif di `https://masgun01.github.io/Kelompok5-TestingQa/`.
+
