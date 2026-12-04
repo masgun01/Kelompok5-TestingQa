@@ -58,10 +58,10 @@ Proyek ini mengacu pada **ISO/IEC/IEEE 29119-5:2024** (sebagai acuan akademik, b
 
 | Tahap | Aktivitas | Tanggal |
 |---|---|---|
-| 1 | Analisis kode sumber, struktur DB, dan identifikasi fitur/endpoint | 4 Des 2026 |
-| 2 | Penyusunan Test Plan, Kamus Keyword ISO 29119-5, EP/BVA, & Test Case | 4 Des 2026 |
-| 3 | Eksekusi White-Box, API Testing, Automation Playwright, & Black-Box Live | 4 Des 2026 |
-| 4 | Registrasi bukti (`evidence/`), verifikasi link, Bug Report, & Test Report | 4 Des 2026 |
+| 1 | Analisis kode sumber, struktur DB, dan identifikasi fitur/endpoint | 21 Des 2026 |
+| 2 | Penyusunan Test Plan, Kamus Keyword ISO 29119-5, EP/BVA, & Test Case | 28 Des 2026 |
+| 3 | Eksekusi White-Box, API Testing, Automation Playwright, & Black-Box Live | 30 Des 2026 |
+| 4 | Registrasi bukti (`evidence/`), verifikasi link, Bug Report, & Test Report | 30 Des 2026 |
 | 5 | UAT oleh pengguna nyata (calon wali murid & admin sekolah) | Belum dijadwalkan |
 
 ### 1.6 Risiko dan Mitigasi
