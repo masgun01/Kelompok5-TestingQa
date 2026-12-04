@@ -1,0 +1,75 @@
+# Bagian 1 — Gunawan Wibisono (231011400057)
+
+> **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, & Konsultasi QA  
+> **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Portal Web:** [index.html](../index.html) • **Kembali:** [README.md](../README.md)
+
+---
+
+## 1. Ringkasan Capaian
+
+| Kategori | Total | Dijalankan | Pass | Fail | Tidak Dijalankan | Bukti |
+|---|---:|---:|---:|---:|---:|---:|
+| Black Box Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`) | 11 | 9 | 9 | 0 | 2 | 9 file |
+| White Box Basis Path (`WB-01..03` — `fmtTglSingkat`) | 3 | 3 | 3 | 0 | 0 | 3 file |
+| Automation Playwright Keyword-Driven (`AT-01..04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
+| **TOTAL BAGIAN GUNAWAN** | **18** | **16** | **16** | **0** | **2** | **17 file** |
+
+---
+
+## 2. Dokumen & Standar yang Dikerjakan
+1. **Test Plan & Strategi Uji:** [Bagian 1 — Test Plan](../LAPORAN_TESTING.md#1-test-plan)
+2. **Penerapan ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*):**
+   - Standar acuan: [29119-5-2024.pdf](../referensi/29119-5-2024.pdf)
+   - Pemetaan proses desain `TD1–TD4` (`Clause 6.6`), Kamus Keyword seragam (`Clause 6.2`, `Annex A`), pemisahan *Simple*, *Composite/Domain*, & *Verification Keyword* (`Clause 5.2–5.3`), serta pemisahan data uji (`Clause 5.4`, `6.4`).
+3. **Catatan Konsultasi Ahli QA:** [Konsultasi_Testing_Ahli_QA_Kelompok5.docx](../referensi/Konsultasi_Testing_Ahli_QA_Kelompok5.docx)
+
+---
+
+## 3. Black-Box Autentikasi & Otorisasi (11 Test Case)
+
+| ID | Fitur | Ringkasan Uji (EP / BVA / Keyword) | Hasil Aktual | Status | Bukti |
+|---|---|---|---|---|---|
+| **TC-01** | Login User | `LoginPengguna` akun aktif valid (`pakgunz01@gmail.com`) | Masuk ke `user/dashboard.php`, tampil `"Progress Pendaftaran"` | **Pass** | [EV-TC-01-valid-01](../evidence/EV-TC-01-valid-01.png) |
+| **TC-02** | Login User | `LoginPengguna` password salah (`salah123`) | Tetap di `auth/login.php`, alert `"Email atau password salah!"` | **Pass** | [EV-TC-02-gagal-01](../evidence/EV-TC-02-gagal-01.png) |
+| **TC-03** | Login User | `LoginPengguna` email belum terdaftar | Tetap di `auth/login.php`, alert `"Email atau password salah!"` | **Pass** | [EV-TC-03-gagal-01](../evidence/EV-TC-03-gagal-01.png) |
+| **TC-05** | Logout | `KlikTombol("Logout")` dari sesi user aktif | Redirect `auth/login.php?logout=success` & sesi habis *(tanpa pesan → `BUG-04` Minor)* | **Pass** | [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png) |
+| **TC-06** | Registrasi (BVA) | Password **5 karakter** (`12345`, batas bawah) | Tombol `Daftar Sekarang` tetap `disabled` | **Pass** | [EV-TC-06-gagal-01](../evidence/EV-TC-06-gagal-01.png) |
+| **TC-07** | Registrasi (BVA) | Password **6 karakter** (`123456`, tepat batas) | Tombol `Daftar Sekarang` aktif (`enabled`), tidak disubmit ke DB produksi | **Pass** | [EV-TC-07-valid-01](../evidence/EV-TC-07-valid-01.png) |
+| **TC-08** | Registrasi (EP) | Email sudah terdaftar (`pakgunz01@gmail.com`) | Ditolak server: `"Email sudah terdaftar!"` | **Pass** | [EV-TC-08-gagal-01](../evidence/EV-TC-08-gagal-01.png) |
+| **TC-09** | Registrasi Baru | Daftar akun baru + klik link aktivasi email | Tidak dijalankan agar tidak menambah akun dummy di DB produksi | **TIDAK DIJALANKAN** | — |
+| **TC-10** | Lupa Password | Email tidak terdaftar (`tidakada_qa@contoh.com`) | Alert `"Email tidakada_qa@contoh.com tidak terdaftar dalam sistem kami."` | **Pass** | [EV-TC-10-gagal-01](../evidence/EV-TC-10-gagal-01.png) |
+| **TC-11** | Reset Password | Ubah password lewat token email | Tidak dijalankan karena mengubah kredensial produksi & butuh akses inbox | **TIDAK DIJALANKAN** | — |
+| **TC-25** | Otorisasi Role | Sesi User membuka `admin/dashboard.php` | Ditolak `HTTP 302` → `auth/login.php` | **Pass** | [EV-TC-25-gagal-01](../evidence/EV-TC-25-gagal-01.png) |
+
+---
+
+## 4. White-Box Basis Path (`fmtTglSingkat($tgl)`)
+- **Sumber Kode Asli:** `ppdb-slb/admin/detail-pendaftar.php` baris **275–279**
+- **Kompleksitas Siklomatik:** `N = 6`, `E = 7`, `P = 2` → **`V(G) = 7 - 6 + 2 = 3`** (3 independent path, 100% statement & branch coverage)
+- **Script:** [`scripts/test_whitebox.php`](../scripts/test_whitebox.php) — jalankan via `php scripts/test_whitebox.php`
+
+| ID | Independent Path | Input | Expected | Actual | Status | Bukti |
+|---|---|---|---|---|---|---|
+| **WB-01** | `N1 -> N3 -> N4 -> N6` (tanggal valid) | `'2009-06-20'` | `'20/06/2009'` | `'20/06/2009'` | **Pass** | [EV-WB-01-valid-01](../evidence/EV-WB-01-valid-01.txt) |
+| **WB-02** | `N1 -> N2 -> N6` (input kosong) | `''` | `'-'` | `'-'` | **Pass** | [EV-WB-02-gagal-01](../evidence/EV-WB-02-gagal-01.txt) |
+| **WB-03** | `N1 -> N3 -> N5 -> N6` (format tidak valid) | `'bukan-tanggal'` | `'-'` | `'-'` | **Pass** | [EV-WB-03-gagal-01](../evidence/EV-WB-03-gagal-01.txt) |
+
+---
+
+## 5. Automation Testing Playwright (ISO 29119-5 Keyword-Driven)
+- **Keyword Library:** [`scripts/automation/keywords.js`](../scripts/automation/keywords.js) (*Simple*, *Verification*, & *Composite Keyword* `loginPengguna`)
+- **Test Suite:** [`scripts/automation/tests/login.spec.js`](../scripts/automation/tests/login.spec.js)
+- **Konfigurasi:** [`scripts/automation/playwright.config.js`](../scripts/automation/playwright.config.js)
+- **Log Eksekusi Asli (4 passed dalam 12,7 detik):** [EV-AT-01-valid-01.txt](../evidence/EV-AT-01-valid-01.txt)
+
+| ID | Skenario Otomasi | Hasil | Durasi | Bukti Screenshot |
+|---|---|---|---|---|
+| **AT-01** | Login user valid → Beranda | **Pass** | 4,0 dtk | [EV-AT-01-valid-01.png](../evidence/EV-AT-01-valid-01.png) |
+| **AT-02** | Login password salah → pesan error | **Pass** | 2,7 dtk | [EV-AT-02-gagal-01.png](../evidence/EV-AT-02-gagal-01.png) |
+| **AT-03** | Login kolom kosong → blokir HTML5 `required` | **Pass** | 2,6 dtk | [EV-AT-03-gagal-01.png](../evidence/EV-AT-03-gagal-01.png) |
+| **AT-04** | Akses `user/dashboard.php` tanpa login → redirect | **Pass** | 2,1 dtk | [EV-AT-04-gagal-01.png](../evidence/EV-AT-04-gagal-01.png) |
+
+---
+
+## 6. Catatan Bug yang Ditemukan di Bagian Ini
+- **`BUG-04` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).

@@ -1,103 +1,93 @@
-# Software Testing & Quality Assurance
+# Pengujian Perangkat Lunak — PPDB SLB Sana Dharma (Kelompok 5)
 
-## Tentang Proyek
+Repository resmi dokumentasi, skrip uji, dan bukti eksekusi nyata (*live testing*) aplikasi **PPDB SLB Sana Dharma** (`https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/`) untuk mata kuliah **Testing dan QA Perangkat Lunak** — Teknik Informatika, Universitas Pamulang, mengacu pada **ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*)**.
 
-Repository ini berisi dokumentasi, perencanaan, pelaksanaan, dan hasil pengujian perangkat lunak pada website **PPDB SLB Sana Dharma** (Penerimaan Peserta Didik Baru Sekolah Luar Biasa Sana Dharma) sebagai tugas kelompok mata kuliah Testing dan QA Perangkat Lunak.
-
-Pengujian difokuskan pada **fitur utama** website, yaitu alur pendaftaran calon peserta didik dari pembuatan akun sampai daftar ulang, serta alur kerja admin dalam memverifikasi pendaftar dan mengumumkan hasil seleksi.
-
-## Tujuan Proyek
-
-- Memahami dan mengevaluasi fungsionalitas fitur utama website PPDB SLB Sana Dharma.
-- Menyusun Test Scenario dan Test Case secara terstruktur sebagai dasar pengujian.
-- Mengidentifikasi kesalahan (*defect*) dan potensi masalah pada sistem.
-- Melakukan pengujian Black-box secara manual berdasarkan Test Scenario dan Test Case.
-- Melakukan pengujian White-box (Basis Path) pada logika program yang menjadi inti fitur utama.
-- Mendokumentasikan hasil pengujian beserta bukti dan rekomendasi perbaikan.
-
-## Ruang Lingkup Pengujian
-
-Pengujian hanya mencakup 11 fitur utama berikut:
-
-| No | Kelompok | Fitur |
-|---|---|---|
-| 1 | Autentikasi | Login |
-| 2 | Autentikasi | Lupa Password |
-| 3 | Autentikasi | Registrasi Akun |
-| 4 | Admin | Dashboard |
-| 5 | Admin | Verifikasi Pendaftar |
-| 6 | Admin | Kelola Pengumuman |
-| 7 | User | Beranda |
-| 8 | User | Formulir Pendaftaran |
-| 9 | User | Upload Berkas |
-| 10 | User | Pengumuman |
-| 11 | User | Daftar Ulang |
-
-Jenis pengujian yang dilakukan:
-
-- **Manual Testing (Black-box Testing)**: pengujian langsung melalui website berdasarkan Test Scenario dan Test Case, memakai teknik Equivalence Partitioning, Boundary Value Analysis, State Transition Testing, dan Use Case Testing.
-- **White-box Testing**: Basis Path Testing pada lima unit kode (flow graph, Cyclomatic Complexity, jalur independen), ditambah Statement, Branch, Condition Coverage, Loop, dan Data Flow Testing.
-- **Pengujian tingkat sistem**: Smoke, Sanity, Integrasi, Eksploratori, UAT, dan Regresi.
-- **Non-fungsional**: kegunaan, kompatibilitas, aksesibilitas, performa (skala kecil), dan keamanan (pemeriksaan pasif dan peninjauan kode).
-- **API Testing** pada endpoint AJAX admin dan **Automation Testing** (Playwright) pada alur yang berulang.
-
-Menu Laporan, Data User, ekspor data, dan halaman landing tidak termasuk ruang lingkup. Rinciannya ada di [Test Plan](Test%20Plan/Test%20Plan.md).
-
-## Standar dan Referensi
-
-Proyek ini mengacu pada standar internasional berikut:
-
-- ISO/IEC/IEEE 29119-5:2024 – Software and systems engineering — Software testing — Part 5: Keyword-driven testing
-
-ISO/IEC/IEEE 29119 adalah rangkaian standar internasional untuk pengujian perangkat lunak, dan bagian kelimanya khusus membahas *keyword-driven testing*. Pendekatan ini menyusun test case sebagai urutan aksi bernama beserta datanya, bukan sebagai kalimat panjang yang ditulis bebas tiap kali. Nama aksinya diambil dari istilah yang dipakai pengguna sistem, misalnya Login dan Upload Berkas, sehingga test case tetap terbaca walaupun susunan tombol atau tampilan halamannya nanti berubah. Pada pasal 5.1 disebutkan bahwa pendekatan ini memang lazim dipakai untuk mendukung automasi, tetapi masih dapat diterapkan jika automasi tidak direncanakan. Karena itu pengujian di proyek ini dijalankan manual, sedangkan prosedur pengujiannya tetap disusun dengan pola tersebut.
-
-Standar ini dipakai sebagai acuan penyusunan dokumen dan prosedur pengujian. Proyek ini bukan proses sertifikasi ISO.
-
-Materi kuliah yang jadi dasar: Modul Testing dan QA Perangkat Lunak, Program Studi Teknik Informatika, Universitas Pamulang.
-
-## Aplikasi yang Diuji
-
-| Informasi | Keterangan |
-|---|---|
-| Nama Aplikasi | PPDB SLB Sana Dharma |
-| Website | [https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/](https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/) |
-| Jenis Aplikasi | Sistem Informasi Penerimaan Peserta Didik Baru berbasis web |
-| Platform | Web Application |
-| Versi yang Diuji | Commit `70a38d9` (21 November 2026) |
-
-## Tim Penguji
-
-Proyek ini disusun oleh Kelompok 5, kelas 07TPLE002:
-
-1. Gunawan Wibisono - 231011400057
-2. Jumigih Andrian - 231011401426
-3. Lintang Nur Hafsari - 231011400071
-
-Dosen Pengampu: Asep Erlan Maulana, S.Kom., M.Kom.
-
-## Susunan Repository
-
-| Folder / Berkas | Isi |
-|---|---|
-| [System Overview.md](System%20Overview.md) | Gambaran umum sistem yang diuji |
-| [Matriks dan Use Case](Matriks%20dan%20Use%20Case/Matriks%20dan%20Use%20Case.md) | Hak akses fitur per role dan diagram use case |
-| [System Flowchart](System%20Flowchart/) | Flowchart alur proses per role |
-| [Test Plan](Test%20Plan/Test%20Plan.md) | Rencana pengujian |
-| [Test Scenario](Test%20Scenario/Test%20Scenario.md) | Daftar skenario pengujian per role |
-| [Test Case](Test%20Case/) | Test case per role (4 berkas Excel) beserta Daftar Keyword dan Decision Table |
-| [White-box Testing](White-box%20Testing/) | Basis Path Testing pada lima unit kode (29/32 jalur dijalankan) |
-| [Automation Testing](Automation%20Testing/README.md) | Skrip Playwright, Postman, k6, dan cek-header.sh (sudah dijalankan) |
-| [UAT](UAT/UAT%20Plan%20dan%20Hasil.md) | Rencana dan hasil User Acceptance Testing |
-| [Regression](Regression/Regression%20Record.md) | Strategi dan catatan regresi (Run 1 & Run 2) |
-| [Pemetaan Materi](Pemetaan%20Materi.md) | Peta topik materi kuliah ke bagian proyek |
-| [Test Evidence](Test%20Evidence/) | Tangkapan layar bukti pengujian |
-| [Bug Report](Bug%20Report/) | Daftar defect yang ditemukan (`BUG-001` s/d `BUG-010`) |
-| [Test Report](Test%20Report/Test%20Report.md) | Ringkasan dan evaluasi hasil pengujian |
-
-## Kontribusi dan Dokumentasi
-
-Seluruh dokumentasi, test scenario, test case, test execution, test result, serta test report dikelola dalam repository ini agar proses pengujian dapat dilakukan secara terstruktur, terdokumentasi, dan dapat ditelusuri.
+> **Portal Web Laporan (GitHub Pages):** [`https://masgun01.github.io/Kelompok5-TestingQa/`](https://masgun01.github.io/Kelompok5-TestingQa/) *(buka juga lokal via [index.html](index.html))*  
+> **Laporan Lengkap 10 Bagian:** [LAPORAN_TESTING.md](LAPORAN_TESTING.md)
 
 ---
 
-*Repository ini digunakan sebagai pusat dokumentasi seluruh aktivitas pengujian dan penjaminan kualitas perangkat lunak pada website PPDB SLB Sana Dharma.*
+## Ringkasan Eksekusi Nyata
+
+| Kategori | Total | Dijalankan | Pass | Fail | Tidak Dijalankan | Bukti Asli |
+|---|---:|---:|---:|---:|---:|---:|
+| Black Box (`TC-01` s/d `TC-26`) | 26 | 24 | 21 | 3 | 2 | 29 file |
+| White Box Basis Path (`WB-01` s/d `WB-03`) | 3 | 3 | 3 | 0 | 0 | 3 file |
+| Automation Playwright (`AT-01` s/d `AT-04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
+| API AJAX JSON (`API-01` s/d `API-06`) | 6 | 6 | 6 | 0 | 0 | 6 file |
+| **TOTAL** | **39** | **37** | **34** | **3** | **2** | **43 file** |
+
+- **Bug Direproduksi:** **4 bug** (**3 Major**: `BUG-01`, `BUG-02`, `BUG-03`; **1 Minor**: `BUG-04`) + 3 temuan `DUGAAN (belum direproduksi)`.
+- **Status Rilis:** **Belum Memenuhi Kriteria Siap Rilis** (3 bug Major terbuka & UAT oleh pengguna nyata belum dijalankan).
+
+---
+
+## Pembagian Kerja Per Anggota (1 Klik per Orang)
+
+| Anggota | NIM | Fokus Pekerjaan | Jumlah TC | Bukti | Halaman Khusus |
+|---|---|---|---:|---:|---|
+| **Gunawan Wibisono** | 231011400057 | Test Plan, ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `05..11`, `25`), White-Box (`WB-01..03`), Automation Playwright (`AT-01..04`), Konsultasi QA | 18 | 17 | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
+| **Jumigih Andrian** | 231011401426 | Alur User/Pendaftar (`TC-12..21`, `TC-26`: Beranda, Formulir, Upload Berkas EP/BVA, Pengumuman, Daftar Ulang, Keamanan File), Template UAT | 11 | 13 | [02-Jumigih-Andrian.md](bagian-anggota/02-Jumigih-Andrian.md) |
+| **Lintang Nur Hafsari** | 231011400071 | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), API AJAX JSON (`API-01..06`), Bug Report, Test Report | 10 | 13 | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
+
+---
+
+## Struktur Repository (Ringkas & Terpusat)
+
+```text
+Kelompok5-TestingQa/
+├── index.html                  # Portal Web QA siap hosting GitHub Pages
+├── LAPORAN_TESTING.md          # Laporan utama 10 bagian (UNPAM + ISO 29119-5)
+├── README.md                   # Panduan singkat & navigasi cepat
+├── bagian-anggota/             # Ringkasan khusus per anggota (3 file)
+│   ├── 01-Gunawan-Wibisono.md
+│   ├── 02-Jumigih-Andrian.md
+│   └── 03-Lintang-Nur-Hafsari.md
+├── evidence/                   # 43 bukti asli terpusat (EV-[ID]-[valid|gagal]-[no].[ext])
+├── scripts/                    # Skrip uji asli (tanpa kredensial hardcoded)
+│   ├── test_whitebox.php       # White-Box Basis Path (PHP CLI)
+│   ├── test_api.sh             # API AJAX JSON Testing (curl)
+│   ├── run_blackbox_live.js    # Skrip eksekusi Black-Box Live
+│   └── automation/             # Playwright Keyword-Driven (ISO 29119-5)
+│       ├── keywords.js
+│       ├── playwright.config.js
+│       ├── package.json
+│       └── tests/login.spec.js
+└── referensi/                  # Standar ISO/IEC/IEEE 29119-5:2024 & Dokumen Konsultasi QA
+    ├── 29119-5-2024.pdf
+    └── Konsultasi_Testing_Ahli_QA_Kelompok5.docx
+```
+
+---
+
+## Cara Menjalankan Ulang Pengujian
+
+### 1. White-Box Basis Path (PHP CLI)
+```bash
+php scripts/test_whitebox.php
+```
+
+### 2. Automation Testing Playwright (Keyword-Driven ISO 29119-5)
+```bash
+cd scripts/automation
+npm install
+npx playwright install chromium
+export TEST_USER_EMAIL="pakgunz01@gmail.com"
+export TEST_USER_PASSWORD="ISI_PASSWORD_UJI"
+npx playwright test
+```
+
+### 3. API Testing AJAX JSON (`curl`)
+```bash
+export ADMIN_EMAIL="superadmin@ppdbslb.sch.id"
+export ADMIN_PASSWORD="ISI_PASSWORD_ADMIN"
+bash scripts/test_api.sh
+```
+
+---
+
+## Mengaktifkan Hosting GitHub Pages
+Repository ini sudah dilengkapi [`index.html`](index.html) dan `.nojekyll` sehingga langsung siap di-hosting gratis via GitHub Pages:
+1. Buka tab **Settings** → **Pages** di repository GitHub ini.
+2. Pada **Build and deployment**, pilih **Source: Deploy from a branch**, lalu pilih **Branch: `main`** dan folder **`/ (root)`**, klik **Save**.
+3. Tunggu ±1 menit, portal laporan akan langsung aktif di `https://masgun01.github.io/Kelompok5-TestingQa/`.

@@ -1,0 +1,12 @@
+=== WHITE-BOX BASIS PATH EXECUTION ===
+Timestamp : 2026-12-04 23:02:56 WIB
+PHP CLI   : 8.3.6
+Source    : ppdb-slb/admin/detail-pendaftar.php (lines 275-279)
+Mode      : Extracted directly from source file (lines 275-279)
+Function  : fmtTglSingkat($tgl)
+Test ID   : WB-01
+Path      : N1 -> N3 -> N4 -> N6 (input tidak kosong, strtotime valid)
+Input     : '2009-06-20'
+Expected  : '20/06/2009'
+Actual    : '20/06/2009'
+Status    : PASS

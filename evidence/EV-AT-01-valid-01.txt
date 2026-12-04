@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 login.spec.js:10:1 › AT-01: Login user valid berhasil masuk ke Beranda (4.0s)
+  ✓  2 login.spec.js:18:1 › AT-02: Login password salah ditolak dengan pesan error (2.7s)
+  ✓  3 login.spec.js:26:1 › AT-03: Login kolom kosong diblokir validasi form (2.6s)
+  ✓  4 login.spec.js:35:1 › AT-04: Akses halaman user tanpa login diarahkan ke login (2.1s)
+
+  4 passed (12.7s)

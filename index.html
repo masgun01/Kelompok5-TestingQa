@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan QA — PPDB SLB Sana Dharma | Kelompok 5 UNPAM</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --fail-bg: #fee2e2;
+      --fail-fg: #991b1b;
+      --skip-bg: #f1f5f9;
+      --skip-fg: #475569;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --major-bg: #fee2e2;
+      --major-fg: #b91c1c;
+      --minor-bg: #e0f2fe;
+      --minor-fg: #075985;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: #f1f5f9;
+      padding: 0.14em 0.42em;
+      border-radius: 5px;
+      color: #0f172a;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 0.75rem 0;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: 2rem 1.25rem 1.5rem;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+    }
+    .status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(254, 226, 226, 0.16);
+      border: 1px solid rgba(252, 165, 165, 0.55);
+      color: #fecaca;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.24); text-decoration: none; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: -1.1rem auto 1.25rem;
+      position: relative;
+      z-index: 2;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--subtle); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-value { font-size: 1.65rem; font-weight: 700; margin: 0.15rem 0; line-height: 1.15; }
+    .kpi-sub { font-size: 0.79rem; color: var(--muted); }
+    .kpi-pass .kpi-value { color: #15803d; }
+    .kpi-fail .kpi-value { color: #b91c1c; }
+    .kpi-blue .kpi-value { color: #1d4ed8; }
+
+    /* Nav Tabs */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+    }
+    .tabs-inner {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 0.55rem 0;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.78rem;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--text); }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    /* Panels & Cards */
+    .panel { display: none; padding-bottom: 2.5rem; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+    .card h2 { margin: 0 0 0.65rem; font-size: 1.15rem; }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+
+    /* Member Grid */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .member-card.jumigih { border-top-color: #d97706; }
+    .member-card.lintang { border-top-color: #059669; }
+    .member-name { font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .member-nim { font-size: 0.82rem; color: var(--subtle); font-weight: 600; }
+    .member-scope { font-size: 0.86rem; color: var(--muted); margin: 0.35rem 0 0; }
+    .member-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .member-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.42rem 0.78rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; text-decoration: none; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1e40af; color: #fff; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      background: #f1f5f9;
+      padding: 0.22rem;
+      border-radius: 9px;
+    }
+    .fbtn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.34rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .fbtn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.46rem 0.78rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.855rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.62rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    tr:hover td { background: #f8fafc; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .b-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .b-skip { background: var(--skip-bg); color: var(--skip-fg); }
+    .b-major { background: var(--major-bg); color: var(--major-fg); }
+    .b-minor { background: var(--minor-bg); color: var(--minor-fg); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .b-pic { background: var(--primary-soft); color: var(--primary); }
+
+    .ev-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      padding: 0.18rem 0.48rem;
+      border-radius: 6px;
+      margin: 0.1rem 0.2rem 0.1rem 0;
+      cursor: pointer;
+    }
+    .ev-chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); text-decoration: none; }
+
+    /* Bug Cards */
+    .bug-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .bug-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid #dc2626;
+      border-radius: var(--radius);
+      padding: 1.05rem;
+      box-shadow: var(--shadow);
+    }
+    .bug-card.minor { border-left-color: #0284c7; }
+    .bug-thumb {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-top: 0.65rem;
+      cursor: zoom-in;
+      background: #f1f5f9;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 0.9rem;
+    }
+    .gal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .gal-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      object-position: top;
+      background: #f1f5f9;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .gal-file-box {
+      height: 150px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      cursor: pointer;
+      padding: 0.75rem;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+    }
+    .gal-body { padding: 0.7rem 0.8rem; font-size: 0.82rem; }
+    .gal-title { font-weight: 700; font-family: ui-monospace, monospace; font-size: 0.78rem; margin-bottom: 0.2rem; }
+
+    /* Two col */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    /* Modal Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 1050px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .modal-body {
+      padding: 1rem;
+      overflow: auto;
+      text-align: center;
+    }
+    .modal-body img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
+    .modal-body pre { text-align: left; margin: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 2rem;
+      color: var(--subtle);
+      font-size: 0.83rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1>Laporan Pengujian Perangkat Lunak — PPDB SLB Sana Dharma</h1>
+          <p>Kelompok 5 • Testing &amp; QA Perangkat Lunak • Teknik Informatika, Universitas Pamulang • Acuan <strong>ISO/IEC/IEEE 29119-5:2024</strong></p>
+        </div>
+        <div class="status-banner">⚠ Status Rilis: Belum Siap Rilis (3 Bug Major Terbuka)</div>
+      </div>
+      <div class="hero-links">
+        <a class="hero-btn" href="LAPORAN_TESTING.md" target="_blank">📄 Laporan Lengkap (Markdown)</a>
+        <a class="hero-btn" href="referensi/29119-5-2024.pdf" target="_blank">📘 ISO/IEC/IEEE 29119-5:2024</a>
+        <a class="hero-btn" href="https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/" target="_blank" rel="noopener">🌐 Website Target Live</a>
+        <a class="hero-btn" href="https://github.com/masgun01/Kelompok5-TestingQa" target="_blank" rel="noopener">💻 Repository GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Ringkasan Pengujian">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Total Test Case</div>
+        <div class="kpi-value">39</div>
+        <div class="kpi-sub">37 dijalankan • 2 tidak dijalankan</div>
+      </div>
+      <div class="kpi-card kpi-pass">
+        <div class="kpi-label">Pass</div>
+        <div class="kpi-value">34</div>
+        <div class="kpi-sub">21 BB • 3 WB • 4 AT • 6 API</div>
+      </div>
+      <div class="kpi-card kpi-fail">
+        <div class="kpi-label">Fail</div>
+        <div class="kpi-value">3</div>
+        <div class="kpi-sub">TC-17, TC-21, TC-26</div>
+      </div>
+      <div class="kpi-card kpi-fail">
+        <div class="kpi-label">Bug Direproduksi</div>
+        <div class="kpi-value">4</div>
+        <div class="kpi-sub">3 Major • 1 Minor (+3 Dugaan)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Bukti Asli</div>
+        <div class="kpi-value">43</div>
+        <div class="kpi-sub">32 PNG • 5 JSON • 6 TXT (0 manual)</div>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Navigasi Laporan">
+      <div class="tabs-inner">
+        <button class="tab-btn active" data-tab="ringkasan">👥 Ringkasan &amp; Per Anggota</button>
+        <button class="tab-btn" data-tab="iso">📘 ISO 29119-5 (Keyword)</button>
+        <button class="tab-btn" data-tab="teknis">⚙️ White-Box, Automation &amp; API</button>
+        <button class="tab-btn" data-tab="bug">🐞 Bug Report (4)</button>
+        <button class="tab-btn" data-tab="galeri">🖼️ Galeri Bukti (43)</button>
+        <button class="tab-btn" data-tab="uat">📋 UAT &amp; Batasan</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: RINGKASAN & PER ANGGOTA -->
+    <section id="tab-ringkasan" class="panel active">
+      <div class="member-grid">
+        <article class="member-card gunawan">
+          <div>
+            <div class="member-nim">ANGGOTA 1 • NIM 231011400057</div>
+            <h3 class="member-name">Gunawan Wibisono</h3>
+            <p class="member-scope">Test Plan, Standar ISO 29119-5, Autentikasi &amp; Otorisasi (<code>TC-01..03</code>, <code>05..11</code>, <code>25</code>), White-Box Basis Path (<code>WB-01..03</code>), Automation Playwright (<code>AT-01..04</code>), &amp; Konsultasi QA.</p>
+          </div>
+          <div>
+            <div class="member-stats" style="margin-bottom:0.65rem">
+              <span class="badge b-pic">18 TC</span>
+              <span class="badge b-pass">16 Pass</span>
+              <span class="badge b-skip">2 Tidak Dijalankan</span>
+              <span class="badge b-minor">17 Bukti</span>
+            </div>
+            <div class="member-actions">
+              <button class="btn btn-primary" onclick="filterByMember('Gunawan')">Lihat 18 TC Gunawan</button>
+              <a class="btn" href="bagian-anggota/01-Gunawan-Wibisono.md" target="_blank">📄 Ringkasan .md</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="member-card jumigih">
+          <div>
+            <div class="member-nim">ANGGOTA 2 • NIM 231011401426</div>
+            <h3 class="member-name">Jumigih Andrian</h3>
+            <p class="member-scope">Alur User / Pendaftar (<code>TC-12..21</code>, <code>TC-26</code>): Beranda, Formulir 5 Langkah, Upload Berkas (EP &amp; BVA 2 MB), Pengumuman, Daftar Ulang, Keamanan File, &amp; Koordinator Template UAT.</p>
+          </div>
+          <div>
+            <div class="member-stats" style="margin-bottom:0.65rem">
+              <span class="badge b-pic">11 TC</span>
+              <span class="badge b-pass">8 Pass</span>
+              <span class="badge b-fail">3 Fail (Major)</span>
+              <span class="badge b-minor">13 Bukti</span>
+            </div>
+            <div class="member-actions">
+              <button class="btn btn-primary" onclick="filterByMember('Jumigih')">Lihat 11 TC Jumigih</button>
+              <a class="btn" href="bagian-anggota/02-Jumigih-Andrian.md" target="_blank">📄 Ringkasan .md</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="member-card lintang">
+          <div>
+            <div class="member-nim">ANGGOTA 3 • NIM 231011400071</div>
+            <h3 class="member-name">Lintang Nur Hafsari</h3>
+            <p class="member-scope">Alur Admin (<code>TC-04</code>, <code>TC-22..24</code>: Dashboard, Verifikasi, Kelola Pengumuman), API AJAX JSON (<code>API-01..06</code>), Bug Report, &amp; Test Report Akhir.</p>
+          </div>
+          <div>
+            <div class="member-stats" style="margin-bottom:0.65rem">
+              <span class="badge b-pic">10 TC</span>
+              <span class="badge b-pass">10 Pass</span>
+              <span class="badge b-minor">13 Bukti</span>
+            </div>
+            <div class="member-actions">
+              <button class="btn btn-primary" onclick="filterByMember('Lintang')">Lihat 10 TC Lintang</button>
+              <a class="btn" href="bagian-anggota/03-Lintang-Nur-Hafsari.md" target="_blank">📄 Ringkasan .md</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="card" id="tc-explorer">
+        <h2>Daftar Eksekusi Test Case (39 Kasus Uji)</h2>
+        <div class="filters">
+          <div class="filter-group" id="pic-filters">
+            <button class="fbtn active" data-pic="ALL">Semua PIC (39)</button>
+            <button class="fbtn" data-pic="Gunawan">Gunawan (18)</button>
+            <button class="fbtn" data-pic="Jumigih">Jumigih (11)</button>
+            <button class="fbtn" data-pic="Lintang">Lintang (10)</button>
+          </div>
+          <div class="filter-group" id="status-filters">
+            <button class="fbtn active" data-status="ALL">Semua Status</button>
+            <button class="fbtn" data-status="Pass">Pass (34)</button>
+            <button class="fbtn" data-status="Fail">Fail (3)</button>
+            <button class="fbtn" data-status="TIDAK DIJALANKAN">Tidak Dijalankan (2)</button>
+          </div>
+          <input id="tc-search" class="search-input" type="search" placeholder="Cari ID (mis. TC-17), fitur, keyword, atau hasil..." />
+        </div>
+        <div class="muted" id="tc-count" style="margin-bottom:0.6rem">Menampilkan 39 dari 39 test case</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>PIC</th>
+                <th>Kategori &amp; Fitur</th>
+                <th>Objective &amp; Langkah Keyword</th>
+                <th>Hasil Aktual</th>
+                <th>Status</th>
+                <th>Bukti Asli</th>
+              </tr>
+            </thead>
+            <tbody id="tc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ISO 29119-5 -->
+    <section id="tab-iso" class="panel">
+      <div class="card">
+        <h2>Penerapan ISO/IEC/IEEE 29119-5:2024 (Keyword-Driven Testing)</h2>
+        <p class="muted">Standar resmi <a href="referensi/29119-5-2024.pdf" target="_blank"><code>29119-5-2024.pdf</code></a> diterapkan secara praktis (bukan klaim sertifikasi) untuk menyeragamkan test case manual Black-Box dan test script Playwright.</p>
+        <div class="two-col">
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:0.9rem">
+            <h3>Proses Desain TD1–TD4 (Clause 6.6)</h3>
+            <ul style="margin:0.4rem 0 0;padding-left:1.2rem;font-size:0.88rem">
+              <li><strong>TD1 (6.6.2 Test Model):</strong> Memetakan 11 fitur utama (User &amp; Admin) + 2 endpoint AJAX JSON dari kode asli.</li>
+              <li><strong>TD2 (6.6.3 Coverage Items):</strong> Partisi EP, nilai batas BVA (password 5 vs 6 char; upload 2.000.000 vs 2.000.001 byte), dan 3 jalur White-Box <code>V(G)=3</code>.</li>
+              <li><strong>TD3 (6.6.4 Derive Test Cases):</strong> Menurunkan 39 test case terstruktur.</li>
+              <li><strong>TD4 (6.6.5 Test Procedures):</strong> Menyusun prosedur memakai Kamus Keyword seragam di laporan &amp; <code>scripts/automation/keywords.js</code>.</li>
+            </ul>
+          </div>
+          <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:0.9rem">
+            <h3>Arsitektur Layer &amp; Pemisahan Data (Clause 5.2–5.4)</h3>
+            <ul style="margin:0.4rem 0 0;padding-left:1.2rem;font-size:0.88rem">
+              <li><strong>Simple Keyword (5.3.1):</strong> Aksi atomik 1 langkah (<code>BukaHalaman</code>, <code>IsiKolom</code>, <code>KlikTombol</code>).</li>
+              <li><strong>Composite / Domain Layer (5.2.2, 5.3.2):</strong> Aksi bisnis gabungan (<code>LoginPengguna</code>, <code>UnggahBerkas</code>, <code>UbahPengumuman</code>).</li>
+              <li><strong>Verification Keyword (5.3.4):</strong> Penentu Pass/Fail (<code>CekURL</code>, <code>CekPesan</code>, <code>CekAlert</code>, <code>CekTombolAktif</code>, <code>CekStatusHTTP</code>).</li>
+              <li><strong>Data-Driven &amp; Security (5.4, 6.4):</strong> Keyword sama untuk data valid/gagal; kredensial uji disimpan di environment variable.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kamus Keyword PPDB SLB Sana Dharma (Clause 6.2 &amp; Annex A)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Keyword</th><th>Layer / Jenis (ISO 29119-5)</th><th>Parameter</th><th>Deskripsi Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BukaHalaman</code></td><td>Simple — Navigasi (5.3.1, 5.3.3)</td><td><code>&lt;url&gt;</code></td><td>Membuka alamat halaman web target</td></tr>
+              <tr><td><code>IsiKolom</code></td><td>Simple — Input (5.3.1, 5.3.3)</td><td><code>&lt;kolom&gt;, &lt;nilai&gt;</code></td><td>Mengisi input teks/form dengan nilai uji</td></tr>
+              <tr><td><code>KlikTombol</code></td><td>Simple — Input (5.3.1, 5.3.3)</td><td><code>&lt;nama_tombol&gt;</code></td><td>Menekan tombol, kartu, atau tautan pada UI</td></tr>
+              <tr><td><code>LoginPengguna</code></td><td><strong>Composite — Domain Layer (5.2.2, 5.3.2)</strong></td><td><code>&lt;email&gt;, &lt;password&gt;</code></td><td>Gabungan: Buka login → isi email &amp; password → klik Masuk</td></tr>
+              <tr><td><code>UnggahBerkas</code></td><td><strong>Composite — Domain Layer (5.2.2, 5.3.2)</strong></td><td><code>&lt;kartu&gt;, &lt;file&gt;</code></td><td>Gabungan: Buka upload-berkas → klik kartu → pilih file uji</td></tr>
+              <tr><td><code>UbahPengumuman</code></td><td><strong>Composite — Domain Layer (5.2.2, 5.3.2)</strong></td><td><code>&lt;id&gt;, &lt;hasil&gt;, &lt;catatan&gt;</code></td><td>Gabungan: Buka kelola pengumuman → Edit → simpan hasil &amp; catatan</td></tr>
+              <tr><td><code>CekURL</code></td><td>Verification — Penentu Hasil (5.3.4)</td><td><code>&lt;pola_url&gt;</code></td><td>Memastikan URL halaman tujuan sesuai setelah aksi</td></tr>
+              <tr><td><code>CekPesan</code></td><td>Verification — Penentu Hasil (5.3.4)</td><td><code>&lt;teks&gt;</code></td><td>Memastikan teks atau notifikasi tertentu tampil di halaman</td></tr>
+              <tr><td><code>CekAlert</code></td><td>Verification — Penentu Hasil (5.3.4)</td><td><code>&lt;teks_dialog&gt;</code></td><td>Memastikan dialog native <code>alert()</code> browser muncul sesuai pesan</td></tr>
+              <tr><td><code>CekTombolAktif</code></td><td>Verification — Penentu Hasil (5.3.4)</td><td><code>&lt;tombol&gt;, &lt;status&gt;</code></td><td>Memastikan tombol aktif (<code>enabled</code>) atau terkunci (<code>disabled</code>)</td></tr>
+              <tr><td><code>CekStatusHTTP</code></td><td>Verification — Penentu Hasil (5.3.4)</td><td><code>&lt;kode_http&gt;</code></td><td>Memastikan kode status HTTP respons server (200, 302, 403, dst.)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHITE-BOX, AUTOMATION & API -->
+    <section id="tab-teknis" class="panel">
+      <div class="card">
+        <h2>White-Box Testing (Basis Path) — <code>fmtTglSingkat($tgl)</code> • PIC: Gunawan</h2>
+        <p class="muted">Sumber kode asli: <code>ppdb-slb/admin/detail-pendaftar.php</code> baris <strong>275–279</strong> • Script: <a href="scripts/test_whitebox.php" target="_blank"><code>scripts/test_whitebox.php</code></a> • Hasil: <strong>3/3 PASS (100% Statement &amp; Branch Coverage)</strong></p>
+        <div class="two-col">
+          <div>
+<pre><code>function fmtTglSingkat($tgl) {
+    if (empty($tgl)) return '-';           // N1 (P1) -> T: N2
+    $t = strtotime($tgl);                  // N3 (P2: $t ?)
+    return $t ? date('d/m/Y', $t) : '-';   // T: N4 | F: N5
+}                                          // N6 (End)</code></pre>
+            <p style="font-size:0.88rem"><strong>Cyclomatic Complexity:</strong><br/>
+              • Node <code>N = 6</code>, Edge <code>E = 7</code>, Predicate <code>P = 2</code><br/>
+              • <code>V(G) = E - N + 2 = 7 - 6 + 2 = 3</code><br/>
+              • <code>V(G) = P + 1 = 2 + 1 = 3</code> → <strong>3 Independent Path</strong>
+            </p>
+          </div>
+          <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:0.75rem">
+            <svg viewBox="0 0 380 260" width="100%" style="max-width:380px;height:auto" role="img" aria-label="Flow Graph fmtTglSingkat">
+              <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+              <!-- Nodes -->
+              <rect x="115" y="10" width="150" height="34" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+              <text x="190" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">N1: empty($tgl)?</text>
+
+              <rect x="20" y="92" width="110" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+              <text x="75" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="#78350f">N2: return '-'</text>
+
+              <rect x="190" y="92" width="170" height="32" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+              <text x="275" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">N3: strtotime($tgl)?</text>
+
+              <rect x="135" y="168" width="128" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+              <text x="199" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#14532d">N4: date('d/m/Y')</text>
+
+              <rect x="275" y="168" width="95" height="32" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+              <text x="322" y="188" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78350f">N5: return '-'</text>
+
+              <rect x="145" y="224" width="90" height="28" rx="14" fill="#0f172a"/>
+              <text x="190" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">N6: Selesai</text>
+
+              <!-- Edges -->
+              <path d="M 155 44 L 82 90" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <text x="103" y="66" font-size="10" fill="#b45309" font-weight="700">True</text>
+              <path d="M 225 44 L 268 90" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <text x="255" y="66" font-size="10" fill="#1d4ed8" font-weight="700">False</text>
+
+              <path d="M 250 124 L 205 166" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <text x="208" y="148" font-size="10" fill="#15803d" font-weight="700">True</text>
+              <path d="M 295 124 L 320 166" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <text x="315" y="148" font-size="10" fill="#b45309" font-weight="700">False</text>
+
+              <path d="M 75 124 L 75 238 L 143 238" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <path d="M 199 200 L 194 222" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+              <path d="M 322 200 L 322 238 L 237 238" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top:0.75rem">
+          <table>
+            <thead><tr><th>ID</th><th>Independent Path</th><th>Input</th><th>Expected</th><th>Actual</th><th>Status</th><th>Log Asli</th></tr></thead>
+            <tbody>
+              <tr><td><strong>WB-01</strong></td><td><code>N1 → N3 → N4 → N6</code></td><td><code>'2009-06-20'</code></td><td><code>'20/06/2009'</code></td><td><code>'20/06/2009'</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-WB-01-valid-01.txt','EV-WB-01-valid-01.txt')">📄 EV-WB-01-valid-01.txt</button></td></tr>
+              <tr><td><strong>WB-02</strong></td><td><code>N1 → N2 → N6</code></td><td><code>''</code></td><td><code>'-'</code></td><td><code>'-'</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-WB-02-gagal-01.txt','EV-WB-02-gagal-01.txt')">📄 EV-WB-02-gagal-01.txt</button></td></tr>
+              <tr><td><strong>WB-03</strong></td><td><code>N1 → N3 → N5 → N6</code></td><td><code>'bukan-tanggal'</code></td><td><code>'-'</code></td><td><code>'-'</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-WB-03-gagal-01.txt','EV-WB-03-gagal-01.txt')">📄 EV-WB-03-gagal-01.txt</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Automation Testing Playwright (Keyword-Driven ISO 29119-5) • PIC: Gunawan</h2>
+        <p class="muted">Keyword Library: <a href="scripts/automation/keywords.js" target="_blank"><code>scripts/automation/keywords.js</code></a> • Test Suite: <a href="scripts/automation/tests/login.spec.js" target="_blank"><code>scripts/automation/tests/login.spec.js</code></a> • Log Terminal: <button class="ev-chip" onclick="openFile('evidence/EV-AT-01-valid-01.txt','EV-AT-01-valid-01.txt')">📄 EV-AT-01-valid-01.txt</button></p>
+<pre><code>Running 4 tests using 1 worker
+
+  ✓  1 login.spec.js:10:1 › AT-01: Login user valid berhasil masuk ke Beranda (4.0s)
+  ✓  2 login.spec.js:18:1 › AT-02: Login password salah ditolak dengan pesan error (2.7s)
+  ✓  3 login.spec.js:26:1 › AT-03: Login kolom kosong diblokir validasi form (2.6s)
+  ✓  4 login.spec.js:35:1 › AT-04: Akses halaman user tanpa login diarahkan ke login (2.1s)
+
+  4 passed (12.7s)</code></pre>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem">
+          <button class="ev-chip" onclick="openImage('evidence/EV-AT-01-valid-01.png','EV-AT-01 — Login User Valid (Playwright)')">🖼️ EV-AT-01-valid-01.png</button>
+          <button class="ev-chip" onclick="openImage('evidence/EV-AT-02-gagal-01.png','EV-AT-02 — Login Password Salah (Playwright)')">🖼️ EV-AT-02-gagal-01.png</button>
+          <button class="ev-chip" onclick="openImage('evidence/EV-AT-03-gagal-01.png','EV-AT-03 — Login Kolom Kosong (Playwright)')">🖼️ EV-AT-03-gagal-01.png</button>
+          <button class="ev-chip" onclick="openImage('evidence/EV-AT-04-gagal-01.png','EV-AT-04 — Akses Dashboard Tanpa Login (Playwright)')">🖼️ EV-AT-04-gagal-01.png</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>API Testing — 2 Endpoint AJAX JSON Admin (6/6 Pass) • PIC: Lintang</h2>
+        <p class="muted">Dijalankan langsung dengan <code>curl</code> via <a href="scripts/test_api.sh" target="_blank"><code>scripts/test_api.sh</code></a> terhadap situs live Railway.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Method &amp; Endpoint</th><th>Kasus Uji</th><th>Status &amp; Respons Aktual</th><th>Status</th><th>Response Asli</th></tr></thead>
+            <tbody>
+              <tr><td><strong>API-01</strong></td><td><code>POST /admin/detail-pendaftar.php?id=28</code></td><td>Valid (<code>foto_siswa=verified</code>)</td><td><code>HTTP 200</code> — <code>{"success":true,"doc_status":"verified",...}</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-01-valid-01.json','EV-API-01-valid-01.json')">📦 EV-API-01.json</button></td></tr>
+              <tr><td><strong>API-02</strong></td><td><code>POST /admin/detail-pendaftar.php?id=28</code></td><td>Field &amp; status invalid</td><td><code>HTTP 200</code> — <code>{"success":false,"message":"Permintaan tidak valid."}</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-02-gagal-01.json','EV-API-02-gagal-01.json')">📦 EV-API-02.json</button></td></tr>
+              <tr><td><strong>API-03</strong></td><td><code>POST /admin/detail-pendaftar.php?id=28</code></td><td><code>rejected</code> tanpa alasan</td><td><code>HTTP 200</code> — <code>{"success":false,"message":"Alasan penolakan wajib diisi..."}</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-03-gagal-01.json','EV-API-03-gagal-01.json')">📦 EV-API-03.json</button></td></tr>
+              <tr><td><strong>API-04</strong></td><td><code>POST /admin/detail-pendaftar.php?id=28</code></td><td>Tanpa cookie sesi</td><td><code>HTTP/2 302</code> — <code>location: ../auth/login.php</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-04-gagal-01.txt','EV-API-04-gagal-01.txt')">📄 EV-API-04.txt</button></td></tr>
+              <tr><td><strong>API-05</strong></td><td><code>GET /admin/verifikasi.php?action=terima&amp;id=28</code></td><td>Berkas masih <code>pending</code></td><td><code>HTTP 200</code> — <code>{"success":false,"message":"Berkas pendaftar ini belum sepenuhnya diverifikasi..."}</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-05-gagal-01.json','EV-API-05-gagal-01.json')">📦 EV-API-05.json</button></td></tr>
+              <tr><td><strong>API-06</strong></td><td><code>GET /admin/verifikasi.php?action=terima&amp;id=28</code></td><td>Semua berkas <code>verified</code></td><td><code>HTTP 200</code> — <code>{"success":true,"message":"Berkas pendaftar DITERIMA..."}</code></td><td><span class="badge b-pass">Pass</span></td><td><button class="ev-chip" onclick="openFile('evidence/EV-API-06-valid-01.json','EV-API-06-valid-01.json')">📦 EV-API-06.json</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BUG REPORT -->
+    <section id="tab-bug" class="panel">
+      <div class="bug-grid">
+        <article class="bug-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <strong>BUG-01 • TC-17 (Alur User)</strong>
+            <span class="badge b-major">Major • High</span>
+          </div>
+          <h3 style="margin:0.45rem 0">Pesan error/sukses upload berkas hilang di UI</h3>
+          <p class="muted" style="margin:0.3rem 0"><strong>Akar Masalah:</strong> <code>uploadFile()</code> pada <code>user/upload-berkas.php:1439-1445</code> membuang respons <code>fetch()</code> lalu langsung menjalankan <code>location.reload()</code>.</p>
+          <p style="font-size:0.86rem;margin:0.35rem 0"><strong>Aktual:</strong> Unggah file <code>.gif</code> ditolak di server (tidak tersimpan), namun tidak ada pesan error apa pun tampil di layar pengguna.</p>
+          <img class="bug-thumb" loading="lazy" src="evidence/EV-TC-17-gagal-01.png" alt="EV-TC-17-gagal-01" onclick="openImage(this.src,'BUG-01 — EV-TC-17-gagal-01 (Upload .gif tanpa pesan error di UI)')" />
+        </article>
+
+        <article class="bug-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <strong>BUG-02 • TC-21 (Verifikasi → Pengumuman)</strong>
+            <span class="badge b-major">Major • High</span>
+          </div>
+          <h3 style="margin:0.45rem 0">Pendaftar ditolak di Verifikasi tampil "Belum Ada Pengumuman"</h3>
+          <p class="muted" style="margin:0.3rem 0"><strong>Akar Masalah:</strong> <code>admin/verifikasi.php:79,81</code> menyimpan <code>hasil_seleksi = 'tidak_lulus'</code>, sedangkan <code>user/pengumuman.php:34</code> hanya mengenali <code>'lolos'</code>, <code>'gagal'</code>, dan <code>'pending'</code>.</p>
+          <p style="font-size:0.86rem;margin:0.35rem 0"><strong>Aktual:</strong> User justru melihat pesan <em>"Belum Ada Pengumuman — Lengkapi pendaftaran Anda terlebih dahulu"</em> dan catatan penolakan tidak tampil.</p>
+          <img class="bug-thumb" loading="lazy" src="evidence/EV-TC-21-gagal-01.png" alt="EV-TC-21-gagal-01" onclick="openImage(this.src,'BUG-02 — EV-TC-21-gagal-01 (Belum Ada Pengumuman setelah ditolak di Verifikasi)')" />
+        </article>
+
+        <article class="bug-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <strong>BUG-03 • TC-26 (Keamanan Data Pribadi)</strong>
+            <span class="badge b-major">Major • High</span>
+          </div>
+          <h3 style="margin:0.45rem 0">Berkas unggahan pendaftar dapat diakses publik tanpa login</h3>
+          <p class="muted" style="margin:0.3rem 0"><strong>Akar Masalah:</strong> Direktori <code>assets/uploads/</code> tidak memiliki proteksi sesi maupun blokir akses langsung.</p>
+          <p style="font-size:0.86rem;margin:0.35rem 0"><strong>Aktual:</strong> Akses URL file tanpa cookie mengembalikan <code>HTTP/2 200</code> (<code>image/jpeg</code>, 2.000.000 byte). <button class="ev-chip" onclick="openFile('evidence/EV-TC-26-gagal-01.txt','EV-TC-26-gagal-01.txt')">📄 Log curl</button></p>
+          <img class="bug-thumb" loading="lazy" src="evidence/EV-TC-26-gagal-02.png" alt="EV-TC-26-gagal-02" onclick="openImage(this.src,'BUG-03 — EV-TC-26-gagal-02 (URL berkas terbuka HTTP 200 tanpa login)')" />
+        </article>
+
+        <article class="bug-card minor">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <strong>BUG-04 • TC-05 (Autentikasi / UX)</strong>
+            <span class="badge b-minor">Minor • Low</span>
+          </div>
+          <h3 style="margin:0.45rem 0">Tidak ada pesan konfirmasi saat <code>login.php?logout=success</code></h3>
+          <p class="muted" style="margin:0.3rem 0"><strong>Akar Masalah:</strong> <code>auth/logout.php</code> mengarahkan ke <code>login.php?logout=success</code>, tetapi <code>auth/login.php</code> tidak membaca parameter tersebut.</p>
+          <p style="font-size:0.86rem;margin:0.35rem 0"><strong>Aktual:</strong> Sesi berakhir dan pindah ke halaman login, namun tidak ada notifikasi bahwa pengguna berhasil logout.</p>
+          <img class="bug-thumb" loading="lazy" src="evidence/EV-TC-05-valid-01.png" alt="EV-TC-05-valid-01" onclick="openImage(this.src,'BUG-04 — EV-TC-05-valid-01 (Halaman login?logout=success tanpa pesan)')" />
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:1rem;border-left:4px solid #d97706">
+        <h2>Catatan Pembacaan Kode — <span class="badge b-warn">DUGAAN (belum direproduksi)</span></h2>
+        <p class="muted">Sesuai Aturan Kejujuran #6, poin berikut berasal dari pembacaan kode sumber dan belum dieksploitasi secara aktif di server produksi:</p>
+        <ol style="font-size:0.89rem;margin:0.4rem 0 0;padding-left:1.3rem">
+          <li><strong>Hash Password MD5 Tanpa Salt:</strong> <code>auth/register.php:25</code>, <code>auth/login.php:23</code>, <code>auth/reset-password.php:42</code> menggunakan <code>md5()</code> tanpa salt (disarankan migrasi ke <code>password_hash()</code>).</li>
+          <li><strong>Urutan Validasi Password Kosong:</strong> <code>auth/register.php:25</code> memanggil <code>md5($_POST['password'])</code> sebelum pemeriksaan <code>empty($password)</code> di baris 30.</li>
+          <li><strong>Potensi Eksposur <code>mysqli_error($conn)</code>:</strong> <code>auth/register.php:68</code>, <code>user/upload-berkas.php:157</code>, dan <code>admin/pengumuman.php:63</code> menggabungkan pesan error DB langsung ke variabel <code>$error</code>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TAB 5: GALERI BUKTI -->
+    <section id="tab-galeri" class="panel">
+      <div class="card">
+        <h2>Galeri Bukti Asli — 43 File di <code>evidence/</code> (0 Bukti Manual)</h2>
+        <div class="filters">
+          <div class="filter-group" id="gal-pic-filters">
+            <button class="fbtn active" data-gpic="ALL">Semua (43)</button>
+            <button class="fbtn" data-gpic="Gunawan">Gunawan (17)</button>
+            <button class="fbtn" data-gpic="Jumigih">Jumigih (13)</button>
+            <button class="fbtn" data-gpic="Lintang">Lintang (13)</button>
+          </div>
+          <div class="filter-group" id="gal-type-filters">
+            <button class="fbtn active" data-gtype="ALL">Semua Tipe</button>
+            <button class="fbtn" data-gtype="png">Screenshot PNG (32)</button>
+            <button class="fbtn" data-gtype="text">Log &amp; JSON (11)</button>
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: UAT & BATASAN -->
+    <section id="tab-uat" class="panel">
+      <div class="card">
+        <h2>Template UAT (User Acceptance Testing) — Koordinator: Jumigih Andrian</h2>
+        <p class="muted">Sesuai Aturan Kejujuran #7, kolom hasil dikosongkan karena UAT wajib dieksekusi langsung oleh pengguna nyata (orang tua/wali &amp; admin sekolah).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>No</th><th>Skenario Bisnis</th><th>Kriteria Penerimaan</th><th>Penguji</th><th>Tanggal</th><th>Hasil</th><th>Catatan</th><th>Evidence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Calon wali mendaftar akun baru, aktivasi email, dan login</td><td>Berhasil login ke Beranda tanpa bantuan teknis</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td>Calon wali mengisi Formulir 4 langkah &amp; mengunggah 4 berkas wajib</td><td>Data &amp; berkas tersimpan berstatus <code>Menunggu Verifikasi</code></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td>Petugas admin memeriksa detail, verifikasi berkas, lalu klik <code>Terima</code></td><td>Status berubah menjadi <code>Diterima</code> &amp; email terkirim</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td>Petugas admin menetapkan hasil seleksi <code>Lolos</code> di Kelola Pengumuman</td><td>Status <code>Lolos</code> tersimpan &amp; tampil di halaman User</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td>Calon wali melihat Pengumuman <code>Lolos</code> &amp; membuka Daftar Ulang</td><td>Data siswa, daftar berkas, &amp; rincian biaya terbaca jelas</td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Batasan Pengujian &amp; Kesimpulan Objektif</h2>
+        <ul style="font-size:0.9rem;padding-left:1.25rem;margin:0.4rem 0 0">
+          <li>Fitur luar fokus utama (<code>landing/*</code>, <code>admin/laporan.php</code>, <code>admin/export.php</code>, <code>admin/users.php</code>) tidak diuji.</li>
+          <li><code>TC-09</code> (registrasi akun baru + aktivasi email) dan <code>TC-11</code> (reset password via email) berstatus <strong>TIDAK DIJALANKAN</strong> demi keamanan data server produksi Railway.</li>
+          <li>White-Box fokus pada 1 fungsi murni kecil (<code>fmtTglSingkat</code>), tidak mencakup seluruh basis kode.</li>
+          <li>Load/Stress Testing, pengujian lintas browser non-Chromium, dan Penetration Testing aktif tidak dilakukan.</li>
+          <li><strong>Kesimpulan Exit Criteria:</strong> Aplikasi <strong>BELUM MEMENUHI KRITERIA SIAP RILIS</strong> karena masih terdapat <strong>3 bug Major terbuka</strong> (<code>BUG-01</code>, <code>BUG-02</code>, <code>BUG-03</code>) serta UAT belum dijalankan pengguna nyata.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Kelompok 5 (Gunawan Wibisono • Jumigih Andrian • Lintang Nur Hafsari) — Testing &amp; QA Perangkat Lunak, Universitas Pamulang • Eksekusi Live: 4 Desember 2026
+    </div>
+  </footer>
+
+  <!-- Lightbox / File Preview Modal -->
+  <div id="modal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="modal-title" style="font-size:0.92rem">Bukti</strong>
+        <div style="display:flex;gap:0.5rem;align-items:center">
+          <a id="modal-open" class="btn" href="#" target="_blank">Buka File Asli ↗</a>
+          <button class="btn" onclick="closeModal()">✕ Tutup</button>
+        </div>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEST_CASES = [
+      { id:'TC-01', pic:'Gunawan', cat:'Black-Box • Login User', obj:'Login User aktif valid', steps:'LoginPengguna(email, pw) → CekURL(user/dashboard.php) → CekPesan("Progress Pendaftaran")', actual:'Masuk ke user/dashboard.php, tampil "Selamat malam, Andri!" dan "Progress Pendaftaran"', status:'Pass', ev:['evidence/EV-TC-01-valid-01.png'] },
+      { id:'TC-02', pic:'Gunawan', cat:'Black-Box • Login User', obj:'Login ditolak saat password salah (negatif)', steps:'LoginPengguna(email, "salah123") → CekURL(auth/login.php) → CekPesan("Email atau password salah!")', actual:'Tetap di auth/login.php, tampil alert merah "Email atau password salah!"', status:'Pass', ev:['evidence/EV-TC-02-gagal-01.png'] },
+      { id:'TC-03', pic:'Gunawan', cat:'Black-Box • Login User', obj:'Login ditolak saat email belum terdaftar (negatif)', steps:'LoginPengguna("tidakada_qa@contoh.com", "bebas123") → CekPesan("Email atau password salah!")', actual:'Tetap di auth/login.php, tampil alert merah "Email atau password salah!"', status:'Pass', ev:['evidence/EV-TC-03-gagal-01.png'] },
+      { id:'TC-04', pic:'Lintang', cat:'Black-Box • Admin Dashboard', obj:'Login Admin aktif valid & cek statistik Dashboard', steps:'LoginPengguna(admin_email, admin_pw) → CekURL(admin/dashboard.php) → CekPesan("TOTAL PENDAFTAR")', actual:'Tampil 4 kartu (29 Total, 10 Menunggu Verif., 11 Diterima, 6 Ditolak) & tabel Pendaftar Terbaru', status:'Pass', ev:['evidence/EV-TC-04-valid-01.png'] },
+      { id:'TC-05', pic:'Gunawan', cat:'Black-Box • Logout', obj:'Logout mengakhiri sesi aktif', steps:'KlikTombol("Logout") → CekURL(auth/login.php?logout=success)', actual:'Redirect ke ?logout=success & sesi berakhir (tanpa pesan konfirmasi → BUG-04 Minor)', status:'Pass', ev:['evidence/EV-TC-05-valid-01.png'] },
+      { id:'TC-06', pic:'Gunawan', cat:'Black-Box • Registrasi (BVA)', obj:'Password 5 karakter ditolak (bawah batas)', steps:'BukaHalaman(auth/register.php) → IsiKolom(pw="12345") → CekTombolAktif("Daftar Sekarang", nonaktif)', actual:'Tombol Daftar Sekarang tetap disabled (abu-abu)', status:'Pass', ev:['evidence/EV-TC-06-gagal-01.png'] },
+      { id:'TC-07', pic:'Gunawan', cat:'Black-Box • Registrasi (BVA)', obj:'Password 6 karakter mengaktifkan tombol (tepat batas)', steps:'IsiKolom(pw="123456") → CekTombolAktif("Daftar Sekarang", aktif) tanpa submit ke DB', actual:'Tombol Daftar Sekarang langsung aktif (enabled, merah solid)', status:'Pass', ev:['evidence/EV-TC-07-valid-01.png'] },
+      { id:'TC-08', pic:'Gunawan', cat:'Black-Box • Registrasi (EP)', obj:'Email sudah terdaftar ditolak server (negatif)', steps:'IsiKolom(email="pakgunz01@gmail.com") → KlikTombol("Daftar Sekarang") → CekPesan("Email sudah terdaftar!")', actual:'Server menolak & menampilkan alert merah "Email sudah terdaftar!"', status:'Pass', ev:['evidence/EV-TC-08-gagal-01.png'] },
+      { id:'TC-09', pic:'Gunawan', cat:'Black-Box • Registrasi Baru', obj:'Registrasi akun baru lengkap + aktivasi email', steps:'Daftar akun baru → klik link aktivasi email → LoginPengguna', actual:'Tidak dijalankan untuk mencegah akun dummy di DB produksi & keterbatasan akses inbox', status:'TIDAK DIJALANKAN', ev:[] },
+      { id:'TC-10', pic:'Gunawan', cat:'Black-Box • Lupa Password', obj:'Email tidak terdaftar ditolak (negatif)', steps:'BukaHalaman(forgot-password.php) → IsiKolom("tidakada_qa@contoh.com") → CekPesan("tidak terdaftar")', actual:'Tampil alert merah "Email tidakada_qa@contoh.com tidak terdaftar dalam sistem kami."', status:'Pass', ev:['evidence/EV-TC-10-gagal-01.png'] },
+      { id:'TC-11', pic:'Gunawan', cat:'Black-Box • Reset Password', obj:'Reset password via token link email', steps:'Kirim link reset → buka token email → simpan password baru', actual:'Tidak dijalankan karena mengubah kredensial produksi & butuh akses inbox email', status:'TIDAK DIJALANKAN', ev:[] },
+      { id:'TC-12', pic:'Jumigih', cat:'Black-Box • User Beranda', obj:'Beranda User menampilkan status & progres lengkap', steps:'BukaHalaman(user/dashboard.php) → CekPesan("Progress Pendaftaran") & 4 kartu', actual:'Tampil 4 kartu kelengkapan, progres 4 tahap centang hijau, status Diterima & notifikasi', status:'Pass', ev:['evidence/EV-TC-12-valid-01.png'] },
+      { id:'TC-13', pic:'Jumigih', cat:'Black-Box • User Formulir', obj:'Simpan bertahap Langkah 1–4 menuju Langkah 5 Upload', steps:'BukaHalaman(user/formulir.php) → pilih SDLB → Selanjutnya step=1..3 → CekURL(step=4)', actual:'Seluruh transisi berhasil berurutan hingga step=4 dengan tombol "Mulai Upload Berkas"', status:'Pass', ev:['evidence/EV-TC-13-valid-01.png'] },
+      { id:'TC-14', pic:'Jumigih', cat:'Black-Box • User Formulir (EP)', obj:'Field wajib nama_lengkap kosong/spasi ditolak (negatif)', steps:'IsiKolom(nama_lengkap, "" / "   ") → KlikTombol("Selanjutnya") → CekAlert', actual:'Tetap di step=1; HTML5 menolak kosong & alert JS menolak input spasi', status:'Pass', ev:['evidence/EV-TC-14-gagal-01.png'] },
+      { id:'TC-15', pic:'Jumigih', cat:'Black-Box • Upload (BVA)', obj:'JPG valid tepat 2.000.000 byte berhasil diunggah', steps:'UnggahBerkas("Foto Siswa", valid_2mb.jpg) → CekPesan("Menunggu Verifikasi")', actual:'File terunggah sukses, kartu Foto Siswa berubah menjadi Menunggu Verifikasi', status:'Pass', ev:['evidence/EV-TC-15-valid-01.png'] },
+      { id:'TC-16', pic:'Jumigih', cat:'Black-Box • Upload (BVA)', obj:'File 2.000.001 byte ditolak (batas + 1)', steps:'UnggahBerkas("Foto Siswa", over_2mb.jpg) → CekAlert("Ukuran file maksimal 2MB!")', actual:'Muncul dialog Chrome "Ukuran file maksimal 2MB!", tidak ada POST ke server', status:'Pass', ev:['evidence/EV-TC-16-gagal-01.png'] },
+      { id:'TC-17', pic:'Jumigih', cat:'Black-Box • Upload (EP)', obj:'Format .gif ditolak & tampil pesan error di layar', steps:'UnggahBerkas("Foto Siswa", invalid.gif) → CekPesan("Hanya file JPG, JPEG, PNG & PDF...")', actual:'File tidak tersimpan, TETAPI tidak ada pesan error tampil di layar karena reload membuang respons fetch() (BUG-01)', status:'Fail', ev:['evidence/EV-TC-17-gagal-01.png'] },
+      { id:'TC-18', pic:'Jumigih', cat:'Black-Box • Upload (State)', obj:'Berkas Terverifikasi tidak bisa diganti', steps:'KlikTombol("Akta Kelahiran") → CekAlert("Dokumen ini sudah diverifikasi...")', actual:'Muncul dialog Chrome "Dokumen ini sudah diverifikasi dan tidak dapat diubah."', status:'Pass', ev:['evidence/EV-TC-18-gagal-01.png'] },
+      { id:'TC-19', pic:'Jumigih', cat:'Black-Box • Pengumuman & Daftar Ulang', obj:'Status LOLOS tampil & Daftar Ulang dapat diakses', steps:'BukaHalaman(pengumuman.php) → CekPesan("Selamat, Anda Diterima!") → BukaHalaman(daftar-ulang.php)', actual:'Pengumuman Lolos & halaman Daftar Ulang (data siswa, berkas, biaya) tampil lengkap', status:'Pass', ev:['evidence/EV-TC-19-valid-01.png','evidence/EV-TC-19-valid-02.png'] },
+      { id:'TC-20', pic:'Jumigih', cat:'Black-Box • Daftar Ulang (Guard)', obj:'Akses langsung daftar-ulang.php saat GAGAL ditolak', steps:'BukaHalaman(user/daftar-ulang.php) → CekStatusHTTP(302) & CekURL(user/pengumuman.php)', actual:'Redirect HTTP 302 kembali ke user/pengumuman.php ("Mohon Maaf")', status:'Pass', ev:['evidence/EV-TC-20-gagal-01.png'] },
+      { id:'TC-21', pic:'Jumigih', cat:'Black-Box • Pengumuman (Tolak)', obj:'Pengumuman User setelah ditolak Admin di Verifikasi', steps:'Admin klik Tolak ID 28 → BukaHalaman(user/pengumuman.php) → CekPesan("tidak lolos")', actual:'Tampil "Belum Ada Pengumuman — Lengkapi pendaftaran Anda terlebih dahulu" karena nilai DB tidak_lulus (BUG-02)', status:'Fail', ev:['evidence/EV-TC-21-gagal-01.png'] },
+      { id:'TC-22', pic:'Lintang', cat:'Black-Box • Admin Verifikasi', obj:'Filter tab Diterima, cari pakgunz, & klik Terima (positif)', steps:'BukaHalaman(verifikasi.php?status=diterima) → cari pakgunz → KlikTombol("Terima")', actual:'Tab Diterima tampil 11 baris; klik Terima tampil toast hijau & status ID 28 menjadi Diterima', status:'Pass', ev:['evidence/EV-TC-22-valid-01.png','evidence/EV-TC-22-valid-02.png'] },
+      { id:'TC-23', pic:'Lintang', cat:'Black-Box • Admin Verifikasi', obj:'Guard Terima saat ada berkas wajib belum verified', steps:'CekTombolAktif("Terima", nonaktif) → panggil ?action=terima&id=28 → CekPesan("belum sepenuhnya diverifikasi")', actual:'Tombol Terima disabled di UI & panggilan langsung dibalas toast merah penolakan', status:'Pass', ev:['evidence/EV-TC-23-gagal-01.png','evidence/EV-TC-23-gagal-02.png'] },
+      { id:'TC-24', pic:'Lintang', cat:'Black-Box • Admin Pengumuman', obj:'Ubah hasil seleksi LOLOS → GAGAL → PENDING', steps:'UbahPengumuman(28, "lolos") → UbahPengumuman(28, "gagal") → UbahPengumuman(28, "pending")', actual:'Banner hijau sukses tampil & badge baris 29 berubah akurat di setiap transisi', status:'Pass', ev:['evidence/EV-TC-24-valid-01.png','evidence/EV-TC-24-valid-02.png'] },
+      { id:'TC-25', pic:'Gunawan', cat:'Black-Box • Otorisasi Role', obj:'Sesi User ditolak membuka admin/dashboard.php', steps:'Login User → BukaHalaman(admin/dashboard.php) → CekStatusHTTP(302) & CekURL(auth/login.php)', actual:'Server merespons HTTP 302 Location: ../auth/login.php', status:'Pass', ev:['evidence/EV-TC-25-gagal-01.png'] },
+      { id:'TC-26', pic:'Jumigih', cat:'Black-Box • Keamanan File', obj:'Akses langsung URL berkas unggahan tanpa login ditolak', steps:'BukaHalaman(assets/uploads/28_foto_siswa_*.jpg) tanpa cookie → CekStatusHTTP(401/403)', actual:'Server mengembalikan HTTP/2 200 (image/jpeg, 2.000.000 byte) tanpa autentikasi (BUG-03)', status:'Fail', ev:['evidence/EV-TC-26-gagal-01.txt','evidence/EV-TC-26-gagal-02.png'] },
+      { id:'WB-01', pic:'Gunawan', cat:'White-Box • Basis Path 1', obj:'fmtTglSingkat tanggal ISO valid (N1→N3→N4→N6)', steps:'php scripts/test_whitebox.php — input "2009-06-20"', actual:'Output "20/06/2009" (sesuai ekspektasi)', status:'Pass', ev:['evidence/EV-WB-01-valid-01.txt'] },
+      { id:'WB-02', pic:'Gunawan', cat:'White-Box • Basis Path 2', obj:'fmtTglSingkat input kosong (N1→N2→N6)', steps:'php scripts/test_whitebox.php — input ""', actual:'Output "-" (sesuai ekspektasi)', status:'Pass', ev:['evidence/EV-WB-02-gagal-01.txt'] },
+      { id:'WB-03', pic:'Gunawan', cat:'White-Box • Basis Path 3', obj:'fmtTglSingkat string bukan tanggal (N1→N3→N5→N6)', steps:'php scripts/test_whitebox.php — input "bukan-tanggal"', actual:'Output "-" (sesuai ekspektasi)', status:'Pass', ev:['evidence/EV-WB-03-gagal-01.txt'] },
+      { id:'AT-01', pic:'Gunawan', cat:'Automation • Playwright', obj:'Otomasi login user valid (Keyword loginPengguna)', steps:'npx playwright test — AT-01', actual:'Lulus dalam 4,0 detik (redirect user/dashboard.php)', status:'Pass', ev:['evidence/EV-AT-01-valid-01.txt','evidence/EV-AT-01-valid-01.png'] },
+      { id:'AT-02', pic:'Gunawan', cat:'Automation • Playwright', obj:'Otomasi login password salah ditolak', steps:'npx playwright test — AT-02', actual:'Lulus dalam 2,7 detik ("Email atau password salah!")', status:'Pass', ev:['evidence/EV-AT-02-gagal-01.png'] },
+      { id:'AT-03', pic:'Gunawan', cat:'Automation • Playwright', obj:'Otomasi login kolom kosong diblokir HTML5', steps:'npx playwright test — AT-03', actual:'Lulus dalam 2,6 detik (validity.valueMissing = true)', status:'Pass', ev:['evidence/EV-AT-03-gagal-01.png'] },
+      { id:'AT-04', pic:'Gunawan', cat:'Automation • Playwright', obj:'Otomasi akses dashboard tanpa login diarahkan ke login', steps:'npx playwright test — AT-04', actual:'Lulus dalam 2,1 detik (redirect auth/login.php)', status:'Pass', ev:['evidence/EV-AT-04-gagal-01.png'] },
+      { id:'API-01', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'POST detail-pendaftar.php verifikasi foto_siswa valid', steps:'curl POST dengan cookie admin & X-Requested-With', actual:'HTTP 200 — {"success":true,"doc_status":"verified",...}', status:'Pass', ev:['evidence/EV-API-01-valid-01.json'] },
+      { id:'API-02', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'POST detail-pendaftar.php field & status invalid', steps:'curl POST file_field=invalid_field&status=invalid_status', actual:'HTTP 200 — {"success":false,"message":"Permintaan tidak valid."}', status:'Pass', ev:['evidence/EV-API-02-gagal-01.json'] },
+      { id:'API-03', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'POST detail-pendaftar.php rejected tanpa catatan', steps:'curl POST status=rejected&catatan=', actual:'HTTP 200 — {"success":false,"message":"Alasan penolakan wajib diisi..."}', status:'Pass', ev:['evidence/EV-API-03-gagal-01.json'] },
+      { id:'API-04', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'POST detail-pendaftar.php tanpa cookie login', steps:'curl POST tanpa cookie sesi', actual:'HTTP/2 302 — location: ../auth/login.php', status:'Pass', ev:['evidence/EV-API-04-gagal-01.txt'] },
+      { id:'API-05', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'GET verifikasi.php?action=terima saat berkas pending', steps:'curl GET action=terima&id=28 saat foto_siswa=pending', actual:'HTTP 200 — {"success":false,"message":"Berkas pendaftar ini belum sepenuhnya diverifikasi..."}', status:'Pass', ev:['evidence/EV-API-05-gagal-01.json'] },
+      { id:'API-06', pic:'Lintang', cat:'API • AJAX JSON Admin', obj:'GET verifikasi.php?action=terima saat semua verified', steps:'curl GET action=terima&id=28 setelah semua berkas verified', actual:'HTTP 200 — {"success":true,"message":"Berkas pendaftar DITERIMA..."}', status:'Pass', ev:['evidence/EV-API-06-valid-01.json'] },
+    ];
+
+    let activePic = 'ALL', activeStatus = 'ALL', searchQuery = '';
+    let galPic = 'ALL', galType = 'ALL';
+
+    function renderStatusBadge(st) {
+      if (st === 'Pass') return '<span class="badge b-pass">Pass</span>';
+      if (st === 'Fail') return '<span class="badge b-fail">Fail</span>';
+      return '<span class="badge b-skip">TIDAK DIJALANKAN</span>';
+    }
+
+    function renderEvButtons(list, tcId) {
+      if (!list.length) return '<span class="muted">—</span>';
+      return list.map(path => {
+        const name = path.split('/').pop();
+        const isImg = name.endsWith('.png');
+        const icon = isImg ? '🖼️' : (name.endsWith('.json') ? '📦' : '📄');
+        const fn = isImg ? `openImage('${path}','${tcId} — ${name}')` : `openFile('${path}','${tcId} — ${name}')`;
+        return `<button class="ev-chip" onclick="${fn}">${icon} ${name}</button>`;
+      }).join('');
+    }
+
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      const rows = TEST_CASES.filter(tc => {
+        if (activePic !== 'ALL' && tc.pic !== activePic) return false;
+        if (activeStatus !== 'ALL' && tc.status !== activeStatus) return false;
+        if (q && !`${tc.id} ${tc.pic} ${tc.cat} ${tc.obj} ${tc.steps} ${tc.actual}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('tc-count').textContent = `Menampilkan ${rows.length} dari ${TEST_CASES.length} test case`;
+      document.getElementById('tc-tbody').innerHTML = rows.map(tc => `
+        <tr>
+          <td><strong>${tc.id}</strong></td>
+          <td><span class="badge b-pic">${tc.pic}</span></td>
+          <td><strong>${tc.cat}</strong></td>
+          <td><div>${tc.obj}</div><div class="muted" style="font-size:0.79rem;margin-top:0.2rem"><code>${tc.steps}</code></div></td>
+          <td>${tc.actual}</td>
+          <td>${renderStatusBadge(tc.status)}</td>
+          <td>${renderEvButtons(tc.ev, tc.id)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const items = [];
+      TEST_CASES.forEach(tc => {
+        tc.ev.forEach(path => {
+          const name = path.split('/').pop();
+          const isPng = name.endsWith('.png');
+          items.push({ path, name, isPng, tcId: tc.id, pic: tc.pic, obj: tc.obj, status: tc.status });
+        });
+      });
+      const filtered = items.filter(it => {
+        if (galPic !== 'ALL' && it.pic !== galPic) return false;
+        if (galType === 'png' && !it.isPng) return false;
+        if (galType === 'text' && it.isPng) return false;
+        return true;
+      });
+      document.getElementById('gallery-grid').innerHTML = filtered.map(it => `
+        <div class="gal-card">
+          ${it.isPng
+            ? `<img class="gal-img" loading="lazy" src="${it.path}" alt="${it.name}" onclick="openImage('${it.path}','${it.tcId} — ${it.name}')" />`
+            : `<div class="gal-file-box" onclick="openFile('${it.path}','${it.tcId} — ${it.name}')"><div style="font-size:1.6rem">${it.name.endsWith('.json')?'📦':'📄'}</div><div>${it.name}</div><div style="font-size:0.72rem;color:#94a3b8">Klik untuk melihat isi log/JSON</div></div>`
+          }
+          <div class="gal-body">
+            <div class="gal-title">${it.name}</div>
+            <div style="display:flex;gap:0.3rem;flex-wrap:wrap;margin:0.25rem 0">
+              <span class="badge b-pic">${it.tcId} • ${it.pic}</span>
+              ${renderStatusBadge(it.status)}
+            </div>
+            <div class="muted" style="font-size:0.79rem">${it.obj}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+    }
+
+    function filterByMember(name) {
+      switchTab('ringkasan');
+      activePic = name;
+      document.querySelectorAll('#pic-filters .fbtn').forEach(b => b.classList.toggle('active', b.dataset.pic === name));
+      renderTable();
+      document.getElementById('tc-explorer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openImage(src, title) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-open').href = src;
+      document.getElementById('modal-body').innerHTML = `<img src="${src}" alt="${title}" />`;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    async function openFile(src, title) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-open').href = src;
+      document.getElementById('modal-body').innerHTML = '<div class="muted">Memuat file...</div>';
+      document.getElementById('modal').classList.add('open');
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        let txt = await res.text();
+        if (src.endsWith('.json')) {
+          try { txt = JSON.stringify(JSON.parse(txt), null, 2); } catch {}
+        }
+        const pre = document.createElement('pre');
+        pre.textContent = txt;
+        document.getElementById('modal-body').innerHTML = '';
+        document.getElementById('modal-body').appendChild(pre);
+      } catch (e) {
+        document.getElementById('modal-body').innerHTML = `<p class="muted">Pratinjau langsung hanya aktif via HTTP (GitHub Pages / web server lokal). Klik tombol <strong>Buka File Asli ↗</strong> di kanan atas untuk membuka <code>${src}</code>.</p>`;
+      }
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('#pic-filters .fbtn').forEach(b => b.addEventListener('click', () => {
+      activePic = b.dataset.pic;
+      document.querySelectorAll('#pic-filters .fbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderTable();
+    }));
+    document.querySelectorAll('#status-filters .fbtn').forEach(b => b.addEventListener('click', () => {
+      activeStatus = b.dataset.status;
+      document.querySelectorAll('#status-filters .fbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderTable();
+    }));
+    document.getElementById('tc-search').addEventListener('input', e => { searchQuery = e.target.value; renderTable(); });
+
+    document.querySelectorAll('#gal-pic-filters .fbtn').forEach(b => b.addEventListener('click', () => {
+      galPic = b.dataset.gpic;
+      document.querySelectorAll('#gal-pic-filters .fbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderGallery();
+    }));
+    document.querySelectorAll('#gal-type-filters .fbtn').forEach(b => b.addEventListener('click', () => {
+      galType = b.dataset.gtype;
+      document.querySelectorAll('#gal-type-filters .fbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderGallery();
+    }));
+
+    // Hash shortcuts: #gunawan, #jumigih, #lintang, #iso, #teknis, #bug, #galeri, #uat
+    function handleHash() {
+      const h = location.hash.replace('#', '').toLowerCase();
+      if (h === 'gunawan') filterByMember('Gunawan');
+      else if (h === 'jumigih') filterByMember('Jumigih');
+      else if (h === 'lintang') filterByMember('Lintang');
+      else if (['iso', 'teknis', 'bug', 'galeri', 'uat', 'ringkasan'].includes(h)) switchTab(h);
+    }
+    window.addEventListener('hashchange', handleHash);
+
+    renderTable();
+    renderGallery();
+    handleHash();
+  </script>
+</body>
+</html>
