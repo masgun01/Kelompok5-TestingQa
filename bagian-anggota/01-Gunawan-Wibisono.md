@@ -1,6 +1,6 @@
 # Bagian 1 — Gunawan Wibisono (231011400057)
 
-> **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, & Konsultasi QA  
+> **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, API Testing AJAX JSON, & Konsultasi QA  
 > **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Kembali:** [README.md](../README.md)
 
 ---
@@ -12,7 +12,8 @@
 | Black Box Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`) | 11 | 9 | 9 | 0 | 2 | 9 file |
 | White Box Basis Path (`WB-01..03` — `fmtTglSingkat`) | 3 | 3 | 3 | 0 | 0 | 3 file |
 | Automation Playwright Keyword-Driven (`AT-01..04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
-| **TOTAL BAGIAN GUNAWAN** | **18** | **16** | **16** | **0** | **2** | **17 file** |
+| API Testing AJAX JSON (`API-01..06`) | 6 | 6 | 6 | 0 | 0 | 6 file |
+| **TOTAL BAGIAN GUNAWAN** | **24** | **22** | **22** | **0** | **2** | **23 file** |
 
 ---
 
@@ -71,5 +72,20 @@
 
 ---
 
-## 6. Catatan Bug yang Ditemukan di Bagian Ini
+## 6. API Testing — 2 Endpoint AJAX JSON Admin (6 Test Case)
+
+Dijalankan langsung terhadap server Railway menggunakan `curl` via [`scripts/test_api.sh`](../scripts/test_api.sh).
+
+| ID | Method & Endpoint | Kondisi Uji | Status HTTP & Response Aktual | Status | Bukti |
+|---|---|---|---|---|---|
+| **API-01** | `POST /admin/detail-pendaftar.php?id=28` | Valid (`foto_siswa=verified`, cookie admin) | `HTTP 200` — `{"success":true,"doc_status":"verified",...}` | **Pass** | [EV-API-01-valid-01](../evidence/EV-API-01-valid-01.json) |
+| **API-02** | `POST /admin/detail-pendaftar.php?id=28` | Field & status tidak valid (`invalid_field`) | `HTTP 200` — `{"success":false,"message":"Permintaan tidak valid."}` | **Pass** | [EV-API-02-gagal-01](../evidence/EV-API-02-gagal-01.json) |
+| **API-03** | `POST /admin/detail-pendaftar.php?id=28` | `status=rejected` dengan `catatan` kosong | `HTTP 200` — `{"success":false,"message":"Alasan penolakan wajib diisi..."}` | **Pass** | [EV-API-03-gagal-01](../evidence/EV-API-03-gagal-01.json) |
+| **API-04** | `POST /admin/detail-pendaftar.php?id=28` | Tanpa cookie sesi login | `HTTP/2 302` — `location: ../auth/login.php` | **Pass** | [EV-API-04-gagal-01](../evidence/EV-API-04-gagal-01.txt) |
+| **API-05** | `GET /admin/verifikasi.php?action=terima&id=28` | Saat `foto_siswa=pending` (belum semua verified) | `HTTP 200` — `{"success":false,"message":"Berkas pendaftar ini belum sepenuhnya diverifikasi..."}` | **Pass** | [EV-API-05-gagal-01](../evidence/EV-API-05-gagal-01.json) |
+| **API-06** | `GET /admin/verifikasi.php?action=terima&id=28` | Setelah semua berkas `verified` | `HTTP 200` — `{"success":true,"message":"Berkas pendaftar DITERIMA..."}` | **Pass** | [EV-API-06-valid-01](../evidence/EV-API-06-valid-01.json) |
+
+---
+
+## 7. Catatan Bug yang Ditemukan di Bagian Ini
 - **`BUG-04` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).

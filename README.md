@@ -25,9 +25,9 @@ Repository resmi dokumentasi, skrip uji, dan bukti eksekusi  aplikasi **PPDB SLB
 
 | Anggota | NIM | Fokus Pekerjaan | Jumlah TC | Bukti | Halaman Khusus |
 |---|---|---|---:|---:|---|
-| **Gunawan Wibisono** | 231011400057 | Test Plan, ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `05..11`, `25`), White-Box (`WB-01..03`), Automation Playwright (`AT-01..04`), Konsultasi QA | 18 | 17 | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
+| **Gunawan Wibisono** | 231011400057 | Test Plan, ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `05..11`, `25`), White-Box (`WB-01..03`), Automation Playwright (`AT-01..04`), API AJAX JSON (`API-01..06`), Konsultasi QA | 24 | 23 | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
 | **Jumigih Andrian** | 231011401426 | Alur User/Pendaftar (`TC-12..21`, `TC-26`: Beranda, Formulir, Upload Berkas EP/BVA, Pengumuman, Daftar Ulang, Keamanan File), Template UAT | 11 | 13 | [02-Jumigih-Andrian.md](bagian-anggota/02-Jumigih-Andrian.md) |
-| **Lintang Nur Hafsari** | 231011400071 | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), API AJAX JSON (`API-01..06`), Bug Report, Test Report | 10 | 13 | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
+| **Lintang Nur Hafsari** | 231011400071 | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), Bug Report, Test Report | 4 | 7 | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
 
 ---
 

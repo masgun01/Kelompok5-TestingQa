@@ -25,7 +25,7 @@ Memverifikasi fungsionalitas 11 fitur utama PPDB SLB Sana Dharma secara objektif
 | **Diuji (Fokus Utama)** | Autentikasi (Login, Logout, Registrasi Akun, Lupa Password, Otorisasi) | `auth/login.php`, `logout.php`, `register.php`, `forgot-password.php` | Gunawan Wibisono |
 | **Diuji (Fokus Utama)** | User / Pendaftar (Beranda, Formulir 5 Langkah, Upload Berkas, Pengumuman, Daftar Ulang) | `user/dashboard.php`, `formulir.php`, `upload-berkas.php`, `pengumuman.php`, `daftar-ulang.php` | Jumigih Andrian |
 | **Diuji (Fokus Utama)** | Admin (Dashboard, Verifikasi & Detail Pendaftar, Kelola Pengumuman) | `admin/dashboard.php`, `verifikasi.php`, `detail-pendaftar.php`, `pengumuman.php` | Lintang Nur Hafsari |
-| **Diuji (Fokus Utama)** | Endpoint AJAX JSON Admin (2 endpoint) | `POST admin/detail-pendaftar.php?id=...`, `GET admin/verifikasi.php?action=...` | Lintang Nur Hafsari |
+| **Diuji (Fokus Utama)** | Endpoint AJAX JSON Admin (2 endpoint) | `POST admin/detail-pendaftar.php?id=...`, `GET admin/verifikasi.php?action=...` | Gunawan Wibisono |
 | **Diuji (Fokus Utama)** | White-Box Basis Path (`fmtTglSingkat`) & Automation Playwright | `admin/detail-pendaftar.php:275-279`, `scripts/automation/` | Gunawan Wibisono |
 | **Tidak Diuji** | Halaman publik (Landing, Info, Alur, FAQ) | `landing/*.php` | — |
 | **Tidak Diuji** | Laporan, Export PDF/Excel, Kelola Data User | `admin/laporan.php`, `admin/export.php`, `admin/users.php` | — |
@@ -46,9 +46,9 @@ Proyek ini mengacu pada **ISO/IEC/IEEE 29119-5:2024** (sebagai acuan akademik, b
 
 | Anggota (PIC) | Tanggung Jawab Utama | Ringkasan Per Anggota |
 |---|---|---|
-| **Gunawan Wibisono** (231011400057) | Test Plan, Standar ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`), White-Box Basis Path (`WB-01..03`), Automation Playwright (`AT-01..04`), Konsultasi QA | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
+| **Gunawan Wibisono** (231011400057) | Test Plan, Standar ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`), White-Box Basis Path (`WB-01..03`), Automation Playwright (`AT-01..04`), API AJAX JSON (`API-01..06`), Konsultasi QA | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
 | **Jumigih Andrian** (231011401426) | Alur User/Pendaftar (`TC-12..21`, `TC-26`: Beranda, Formulir, Upload Berkas, Pengumuman, Daftar Ulang, Keamanan File), Template UAT | [02-Jumigih-Andrian.md](bagian-anggota/02-Jumigih-Andrian.md) |
-| **Lintang Nur Hafsari** (231011400071) | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), API AJAX JSON (`API-01..06`), Bug Report, Test Report | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
+| **Lintang Nur Hafsari** (231011400071) | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), Bug Report, Test Report | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
 
 - **Tools:** Playwright (`@playwright/test` + Chromium headless & headed via Xvfb + `scrot`), PHP CLI 8.3.6, `curl` 8.5.0, Node.js v22.23.5.
 - **Environment Target:** Website live Railway (`https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/`), PHP 8.2 + Apache + MySQL.
@@ -332,7 +332,7 @@ Running 4 tests using 1 worker
 
 ---
 
-## 6. API TESTING — *PIC: Lintang Nur Hafsari*
+## 6. API TESTING — *PIC: Gunawan Wibisono*
 
 Aplikasi menyediakan **2 endpoint AJAX JSON** di sisi Admin (memerlukan cookie sesi Admin dan header `X-Requested-With: XMLHttpRequest`). Pengujian dijalankan via [`scripts/test_api.sh`](scripts/test_api.sh) memakai `curl` terhadap base URL `https://ppdb-slbsanadharma.up.railway.app/ppdb-slb`.
 
@@ -446,7 +446,7 @@ Hasil pengecekan otomatis terhadap seluruh link relatif di `LAPORAN_TESTING.md` 
 - **Jumlah link ke file di `evidence/` (tabel, register, galeri, bug report):** `107` (mencakup **`43/43`** file unik di folder `evidence/`)
 - **Jumlah file ada:** `123` (**100%**)
 - **Jumlah file hilang / link rusak:** `0`
-- **Status verifikasi per halaman anggota & portal web:** `README.md` (6/6 ada), `01-Gunawan-Wibisono.md` (28/28 ada), `02-Jumigih-Andrian.md` (18/18 ada), `03-Lintang-Nur-Hafsari.md` (19/19 ada), `index.html` (52/52 referensi lokal ada, 43/43 bukti terhubung).
+- **Status verifikasi per halaman anggota & README:** `README.md` (4/4 ada), `01-Gunawan-Wibisono.md` (34/34 ada), `02-Jumigih-Andrian.md` (17/17 ada), `03-Lintang-Nur-Hafsari.md` (11/11 ada).
 
 ---
 

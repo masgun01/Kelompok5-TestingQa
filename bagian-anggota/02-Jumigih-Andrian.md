@@ -1,7 +1,7 @@
 # Bagian 2 — Jumigih Andrian (231011401426)
 
 > **Peran:** Black-Box Alur User / Pendaftar (Beranda, Formulir 5 Langkah, Upload Berkas EP/BVA, Pengumuman, Daftar Ulang, Keamanan File) & Koordinator Template UAT  
-> **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Portal Web:** [index.html](../index.html) • **Kembali:** [README.md](../README.md)
+> **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Kembali:** [README.md](../README.md)
 
 ---
 
