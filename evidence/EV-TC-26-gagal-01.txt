@@ -1,0 +1,13 @@
+URL: https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/assets/uploads/28_foto_siswa_1796398132.jpg
+Timestamp: 2026-12-04T15:30:06.812Z
+
+HTTP/2 200 
+accept-ranges: bytes
+content-type: image/jpeg
+date: Fri, 04 Dec 2026 15:30:06 GMT
+etag: "1e8480-661d08894e062"
+last-modified: Fri, 04 Dec 2026 15:28:52 GMT
+server: railway-hikari
+x-railway-request-id: CPtnkl_NTRqAt_w2yCLmYg
+content-length: 2000000
+x-hikari-trace: ord1.zmv5
