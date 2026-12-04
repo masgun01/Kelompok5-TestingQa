@@ -1,7 +1,7 @@
 # Bagian 1 — Gunawan Wibisono (231011400057)
 
 > **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, & Konsultasi QA  
-> **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Portal Web:** [index.html](../index.html) • **Kembali:** [README.md](../README.md)
+> **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Kembali:** [README.md](../README.md)
 
 ---
 
