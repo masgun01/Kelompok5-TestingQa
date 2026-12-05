@@ -33,7 +33,7 @@
 | **TC-01** | Login User | `LoginPengguna` akun aktif valid (`pakgunz01@gmail.com`) | Masuk ke `user/dashboard.php`, tampil `"Progress Pendaftaran"` | **Pass** | [EV-TC-01-valid-01](../evidence/EV-TC-01-valid-01.png) |
 | **TC-02** | Login User | `LoginPengguna` password salah (`salah123`) | Tetap di `auth/login.php`, alert `"Email atau password salah!"` | **Pass** | [EV-TC-02-gagal-01](../evidence/EV-TC-02-gagal-01.png) |
 | **TC-03** | Login User | `LoginPengguna` email belum terdaftar | Tetap di `auth/login.php`, alert `"Email atau password salah!"` | **Pass** | [EV-TC-03-gagal-01](../evidence/EV-TC-03-gagal-01.png) |
-| **TC-05** | Logout | `KlikTombol("Logout")` dari sesi user aktif | Redirect `auth/login.php?logout=success` & sesi habis *(tanpa pesan → `BUG-04` Minor)* | **Pass** | [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png) |
+| **TC-05** | Logout | `KlikTombol("Logout")` dari sesi user aktif | Redirect `auth/login.php?logout=success` & sesi habis *(tanpa pesan → `BUG-03` Minor)* | **Pass** | [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png) |
 | **TC-06** | Registrasi (BVA) | Password **5 karakter** (`12345`, batas bawah) | Tombol `Daftar Sekarang` tetap `disabled` | **Pass** | [EV-TC-06-gagal-01](../evidence/EV-TC-06-gagal-01.png) |
 | **TC-07** | Registrasi (BVA) | Password **6 karakter** (`123456`, tepat batas) | Tombol `Daftar Sekarang` aktif (`enabled`), tidak disubmit ke DB produksi | **Pass** | [EV-TC-07-valid-01](../evidence/EV-TC-07-valid-01.png) |
 | **TC-08** | Registrasi (EP) | Email sudah terdaftar (`pakgunz01@gmail.com`) | Ditolak server: `"Email sudah terdaftar!"` | **Pass** | [EV-TC-08-gagal-01](../evidence/EV-TC-08-gagal-01.png) |
@@ -88,4 +88,4 @@ Dijalankan langsung terhadap server Railway menggunakan `curl` via [`scripts/tes
 ---
 
 ## 7. Catatan Bug yang Ditemukan di Bagian Ini
-- **`BUG-04` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).
+- **`BUG-03` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).

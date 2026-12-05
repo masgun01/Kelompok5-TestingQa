@@ -9,9 +9,9 @@
 
 | Kategori | Total | Dijalankan | Pass | Fail | Tidak Dijalankan | Bukti |
 |---|---:|---:|---:|---:|---:|---:|
-| Black Box Alur User (`TC-12..21`, `TC-26`) | 11 | 11 | 8 | 3 | 0 | 13 file |
+| Black Box Alur User (`TC-12..21`, `TC-26`) | 11 | 11 | 9 | 2 | 0 | 13 file |
 | Template UAT (5 Skenario Bisnis) | Template | Belum (oleh pengguna nyata) | — | — | — | Kolom hasil kosong |
-| **TOTAL BAGIAN JUMIGIH** | **11** | **11** | **8** | **3** | **0** | **13 file** |
+| **TOTAL BAGIAN JUMIGIH** | **11** | **11** | **9** | **2** | **0** | **13 file** |
 
 ---
 
@@ -30,16 +30,15 @@ Script eksekusi langsung terhadap situs live Railway: [`scripts/run_blackbox_liv
 | **TC-18** | Upload Berkas (State) | Klik kartu berkas sudah `Terverifikasi` (`Akta Kelahiran`) | Muncul dialog Chrome `"Dokumen ini sudah diverifikasi dan tidak dapat diubah."` | **Pass** | [EV-TC-18-gagal-01](../evidence/EV-TC-18-gagal-01.png) |
 | **TC-19** | Pengumuman & Daftar Ulang | Status `LOLOS` → cek Pengumuman & buka Daftar Ulang | Tampil `"Selamat, Anda Diterima!"` + catatan, halaman Daftar Ulang tampil lengkap (data siswa, berkas, biaya) | **Pass** | [EV-TC-19-valid-01](../evidence/EV-TC-19-valid-01.png), [EV-TC-19-valid-02](../evidence/EV-TC-19-valid-02.png) |
 | **TC-20** | Daftar Ulang (Guard) | Akses langsung `user/daftar-ulang.php` saat `GAGAL` | Server merespons `HTTP 302` redirect ke `user/pengumuman.php` (`"Mohon Maaf"`) | **Pass** | [EV-TC-20-gagal-01](../evidence/EV-TC-20-gagal-01.png) |
-| **TC-21** | Pengumuman (Tolak) | Buka `user/pengumuman.php` setelah Admin klik `Tolak` di Verifikasi | Halaman justru tampil **`"Belum Ada Pengumuman"`** karena nilai DB `'tidak_lulus'` tidak dikenali halaman pengumuman (**`BUG-02`**) | **Fail** | [EV-TC-21-gagal-01](../evidence/EV-TC-21-gagal-01.png) |
-| **TC-26** | Keamanan Berkas | Akses URL `assets/uploads/28_foto_siswa_*.jpg` tanpa login | Server mengembalikan **`HTTP/2 200`** (`image/jpeg`, 2.000.000 byte) tanpa autentikasi (**`BUG-03`**) | **Fail** | [EV-TC-26-gagal-01](../evidence/EV-TC-26-gagal-01.txt), [EV-TC-26-gagal-02](../evidence/EV-TC-26-gagal-02.png) |
+| **TC-21** | Pengumuman (Tidak Lolos) | Buka `user/pengumuman.php` setelah diperbarui di `admin/pengumuman.php` *(verifikasi tolak langsung kirim API email)* | Halaman tampil **`"Mohon Maaf — Anda belum lolos seleksi PPDB tahun ini"`** sesuai alur sistem | **Pass** | [EV-TC-21-gagal-01](../evidence/EV-TC-21-gagal-01.png) |
+| **TC-26** | Keamanan Berkas | Akses URL `assets/uploads/28_foto_siswa_*.jpg` tanpa login | Server mengembalikan **`HTTP/2 200`** (`image/jpeg`, 2.000.000 byte) tanpa autentikasi (**`BUG-02`**) | **Fail** | [EV-TC-26-gagal-01](../evidence/EV-TC-26-gagal-01.txt), [EV-TC-26-gagal-02](../evidence/EV-TC-26-gagal-02.png) |
 
 ---
 
 ## 3. Temuan Bug Major yang Berhasil Direproduksi di Alur User
-Seluruh 3 bug **Major** dalam laporan berasal dari pengujian alur User dan telah diverifikasi langsung:
+Seluruh 2 bug **Major** dalam laporan berasal dari pengujian alur User dan telah diverifikasi langsung:
 1. **`BUG-01` (Major — `TC-17`):** `uploadFile()` di `user/upload-berkas.php:1439-1445` membuang respons `fetch()` lalu langsung `location.reload()`, sehingga pesan error format `.gif` tidak muncul di layar.
-2. **`BUG-02` (Major — `TC-21`):** `admin/verifikasi.php:79,81` menyimpan `hasil_seleksi = 'tidak_lulus'`, sedangkan `user/pengumuman.php:34` hanya memeriksa `'lolos'`, `'gagal'`, dan `'pending'`.
-3. **`BUG-03` (Major — `TC-26`):** File unggahan pribadi pendaftar di `assets/uploads/` bisa diakses langsung (`HTTP 200`) dari browser incognito / `curl` tanpa login.
+2. **`BUG-02` (Major — `TC-26`):** File unggahan pribadi pendaftar di `assets/uploads/` bisa diakses langsung (`HTTP 200`) dari browser incognito / `curl` tanpa login.
 
 ---
 

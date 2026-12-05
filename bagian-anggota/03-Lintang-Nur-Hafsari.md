@@ -27,6 +27,6 @@
 
 ## 3. Ringkasan Bug Report & Kesimpulan Akhir
 Rekap penuh tersedia di [Bagian 8 — Bug Report](../LAPORAN_TESTING.md#8-bug-report--pic-lintang-nur-hafsari) dan [Bagian 10 — Test Report](../LAPORAN_TESTING.md#10-test-report--kesimpulan--pic-lintang-nur-hafsari):
-- **Total Pengujian Tim:** **39 test case** → **37 dijalankan** (**34 Pass**, **3 Fail**), **2 Tidak Dijalankan** (`TC-09`, `TC-11`), dengan **43 file bukti asli** (0 bukti manual, 0 link rusak).
-- **Bug Direproduksi:** **3 Major** (`BUG-01`, `BUG-02`, `BUG-03`) + **1 Minor** (`BUG-04`), serta **3 catatan `DUGAAN (belum direproduksi)`** dari pembacaan kode.
-- **Keputusan Rilis Objektif:** **BELUM MEMENUHI KRITERIA SIAP RILIS** karena masih ada 3 bug Major terbuka dan UAT belum dilaksanakan pengguna nyata.
+- **Total Pengujian Tim:** **39 test case** → **37 dijalankan** (**35 Pass**, **2 Fail**), **2 Tidak Dijalankan** (`TC-09`, `TC-11`), dengan **43 file bukti asli** (0 bukti manual, 0 link rusak).
+- **Bug Direproduksi:** **2 Major** (`BUG-01`, `BUG-02`) + **1 Minor** (`BUG-03`), serta **3 catatan `DUGAAN (belum direproduksi)`** dari pembacaan kode.
+- **Keputusan Rilis Objektif:** **BELUM MEMENUHI KRITERIA SIAP RILIS** karena masih ada 2 bug Major terbuka dan UAT belum dilaksanakan pengguna nyata.

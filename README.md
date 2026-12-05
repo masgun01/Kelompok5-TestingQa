@@ -11,13 +11,13 @@ Repository resmi dokumentasi, skrip uji, dan bukti eksekusi  aplikasi **PPDB SLB
 
 | Kategori | Total | Dijalankan | Pass | Fail | Tidak Dijalankan | Bukti Asli |
 |---|---:|---:|---:|---:|---:|---:|
-| Black Box (`TC-01` s/d `TC-26`) | 26 | 24 | 21 | 3 | 2 | 29 file |
+| Black Box (`TC-01` s/d `TC-26`) | 26 | 24 | 22 | 2 | 2 | 29 file |
 | White Box Basis Path (`WB-01` s/d `WB-03`) | 3 | 3 | 3 | 0 | 0 | 3 file |
 | Automation Playwright (`AT-01` s/d `AT-04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
 | API AJAX JSON (`API-01` s/d `API-06`) | 6 | 6 | 6 | 0 | 0 | 6 file |
-| **TOTAL** | **39** | **37** | **34** | **3** | **2** | **43 file** |
+| **TOTAL** | **39** | **37** | **35** | **2** | **2** | **43 file** |
 
-- **Bug Direproduksi:** **4 bug** (**3 Major**: `BUG-01`, `BUG-02`, `BUG-03`; **1 Minor**: `BUG-04`) + 3 temuan `DUGAAN (belum direproduksi)`.
+- **Bug Direproduksi:** **3 bug** (**2 Major**: `BUG-01`, `BUG-02`; **1 Minor**: `BUG-03`) + 3 temuan `DUGAAN (belum direproduksi)`.
 
 ---
 
