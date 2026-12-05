@@ -1,0 +1,13 @@
+=== PERFORMANCE TESTING EXECUTION (PF-03) ===
+Timestamp    : 2026-12-05T02:15:14.981Z
+Node.js      : v22.23.5
+Scenario     : Light Concurrent Load halaman Registrasi (5 VU bersamaan)
+Endpoint     : GET https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/auth/register.php
+Profile      : 5 Virtual User(s) x 4 iterasi = 20 total request
+Total Waktu  : 1.11 detik
+HTTP Status  : {"200":20}
+Sukses/Gagal : 20 sukses / 0 gagal (Error Rate: 0.00%)
+Response Time: Min=48.8 ms | Avg=218.5 ms | P95=951.2 ms | Max=951.3 ms
+Throughput   : 18.07 req/detik
+Threshold    : P95 < 3000 ms & Error Rate = 0%
+Status       : PASS

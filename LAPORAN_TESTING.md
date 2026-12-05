@@ -26,17 +26,17 @@ Memverifikasi fungsionalitas 11 fitur utama PPDB SLB Sana Dharma secara objektif
 | **Diuji (Fokus Utama)** | User / Pendaftar (Beranda, Formulir 5 Langkah, Upload Berkas, Pengumuman, Daftar Ulang) | `user/dashboard.php`, `formulir.php`, `upload-berkas.php`, `pengumuman.php`, `daftar-ulang.php` | Jumigih Andrian |
 | **Diuji (Fokus Utama)** | Admin (Dashboard, Verifikasi & Detail Pendaftar, Kelola Pengumuman) | `admin/dashboard.php`, `verifikasi.php`, `detail-pendaftar.php`, `pengumuman.php` | Lintang Nur Hafsari |
 | **Diuji (Fokus Utama)** | Endpoint AJAX JSON Admin (2 endpoint) | `POST admin/detail-pendaftar.php?id=...`, `GET admin/verifikasi.php?action=...` | Gunawan Wibisono |
-| **Diuji (Fokus Utama)** | White-Box Basis Path (`fmtTglSingkat`) & Automation Playwright | `admin/detail-pendaftar.php:275-279`, `scripts/automation/` | Gunawan Wibisono |
+| **Diuji (Fokus Utama)** | White-Box Basis Path (`fmtTglSingkat`), Automation Playwright & Performance Light Load (`PF-01..03`) | `admin/detail-pendaftar.php:275-279`, `scripts/automation/`, `scripts/test_performance.js` | Gunawan Wibisono |
 | **Tidak Diuji** | Halaman publik (Landing, Info, Alur, FAQ) | `landing/*.php` | — |
 | **Tidak Diuji** | Laporan, Export PDF/Excel, Kelola Data User | `admin/laporan.php`, `admin/export.php`, `admin/users.php` | — |
-| **Tidak Diuji** | Load/Stress Testing & Penetration Testing aktif | Di luar izin server produksi Railway | — |
+| **Tidak Diuji** | Heavy Stress/Spike Testing (ratusan/ribuan VU) & Penetration Testing aktif | Di luar izin server produksi Railway | — |
 
 ### 1.3 Strategi Pengujian & Penerapan ISO/IEC/IEEE 29119-5:2024
 Proyek ini mengacu pada **ISO/IEC/IEEE 29119-5:2024** (sebagai acuan akademik, bukan sertifikasi ISO) pada 4 aspek praktis berikut:
 1. **Pemetaan Proses Desain & Implementasi (`Clause 6.6` — TD1 s/d TD4):**
    - **TD1 (`6.6.2` Create Test Model):** Memetakan 11 fitur utama, alur role User/Admin, dan 2 endpoint AJAX JSON dari pembacaan kode sumber.
    - **TD2 (`6.6.3` Identify Test Coverage Items):** Menentukan partisi Equivalence Partitioning (EP), nilai batas Boundary Value Analysis (BVA: password 5 vs 6 karakter, upload 2.000.000 vs 2.000.001 byte), dan 3 jalur White-Box `V(G) = 3`.
-   - **TD3 (`6.6.4` Derive Test Cases):** Menurunkan 39 test case (`TC-01..26`, `WB-01..03`, `AT-01..04`, `API-01..06`).
+   - **TD3 (`6.6.4` Derive Test Cases):** Menurunkan 42 test case (`TC-01..26`, `WB-01..03`, `AT-01..04`, `API-01..06`, `PF-01..03`).
    - **TD4 (`6.6.5` Create Test Procedures):** Menulis prosedur menggunakan **Kamus Keyword** seragam (manual di Bagian 3 dan otomatis di [`scripts/automation/keywords.js`](scripts/automation/keywords.js)).
 2. **Kamus Keyword & Konvensi (`Clause 6.2`, `Annex A`, `Annex E`):** Menggunakan kata kerja perintah (*imperative verb*), jelas, unik, dan mudah dipahami pemangku kepentingan non-teknis.
 3. **Pemisahan Layer & Jenis Keyword (`Clause 5.2` & `5.3`):** Memisahkan *Simple Keyword* (aksi 1 langkah), *Composite Keyword / Domain Layer* (aksi bisnis gabungan seperti `LoginPengguna`), dan *Verification Keyword* (`Clause 5.3.4`, penentu Pass/Fail).
@@ -46,7 +46,7 @@ Proyek ini mengacu pada **ISO/IEC/IEEE 29119-5:2024** (sebagai acuan akademik, b
 
 | Anggota (PIC) | Tanggung Jawab Utama | Ringkasan Per Anggota |
 |---|---|---|
-| **Gunawan Wibisono** (231011400057) | Test Plan, Standar ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`), White-Box Basis Path (`WB-01..03`), Automation Playwright (`AT-01..04`), API AJAX JSON (`API-01..06`), Konsultasi QA | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
+| **Gunawan Wibisono** (231011400057) | Test Plan, Standar ISO 29119-5, Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`), White-Box Basis Path (`WB-01..03`), Automation Playwright (`AT-01..04`), API AJAX JSON (`API-01..06`), Performance Testing (`PF-01..03`), Konsultasi QA | [01-Gunawan-Wibisono.md](bagian-anggota/01-Gunawan-Wibisono.md) |
 | **Jumigih Andrian** (231011401426) | Alur User/Pendaftar (`TC-12..21`, `TC-26`: Beranda, Formulir, Upload Berkas, Pengumuman, Daftar Ulang, Keamanan File), Template UAT | [02-Jumigih-Andrian.md](bagian-anggota/02-Jumigih-Andrian.md) |
 | **Lintang Nur Hafsari** (231011400071) | Alur Admin (`TC-04`, `TC-22..24`: Dashboard, Verifikasi, Kelola Pengumuman), Bug Report, Test Report | [03-Lintang-Nur-Hafsari.md](bagian-anggota/03-Lintang-Nur-Hafsari.md) |
 
@@ -345,6 +345,16 @@ Aplikasi menyediakan **2 endpoint AJAX JSON** di sisi Admin (memerlukan cookie s
 | **API-05** | `GET /admin/verifikasi.php?action=terima&id=28` | Saat `foto_siswa=pending` (header `X-Requested-With: XMLHttpRequest`) | `HTTP 200`, `{"success":false,"message":"Berkas pendaftar ini belum sepenuhnya diverifikasi..."}` | `HTTP 200`, `{"success":false,"message":"Berkas pendaftar ini belum sepenuhnya diverifikasi. Silakan verifikasi tiap dokumen di halaman Detail Pendaftar terlebih dahulu, baru klik Terima di sini."}` | **Pass** | [EV-API-05-gagal-01](evidence/EV-API-05-gagal-01.json) |
 | **API-06** | `GET /admin/verifikasi.php?action=terima&id=28` | Setelah semua berkas `verified` (header `X-Requested-With: XMLHttpRequest`) | `HTTP 200`, `{"success":true,"message":"Berkas pendaftar DITERIMA..."}` | `HTTP 200`, `{"success":true,"message":"Berkas pendaftar DITERIMA. Email konfirmasi telah dikirim. Hasil seleksi diatur di menu Pengumuman."}` | **Pass** | [EV-API-06-valid-01](evidence/EV-API-06-valid-01.json) |
 
+### 6.1 Performance Testing (Response Time & Light Load) — *PIC: Gunawan Wibisono*
+
+Pengujian performa ringan dijalankan langsung terhadap situs live Railway menggunakan [`scripts/test_performance.js`](scripts/test_performance.js) (`node scripts/test_performance.js`, Node.js v22.23.5 tanpa dependensi tambahan) dengan batas beban aman **maksimal 5 virtual users bersamaan** agar tidak mengganggu server produksi.
+
+| ID | Skenario & Endpoint | Beban Uji | Target (Threshold) | Hasil Aktual (Min / Avg / P95 / Max, Throughput, Error) | Status | Evidence |
+|---|---|---|---|---|---|---|
+| **PF-01** | Baseline Response Time `GET /auth/login.php` | 1 VU × 10 iterasi (10 req) | `Avg < 2000 ms`, `Error Rate = 0%` | `HTTP 200` (10/10), **Min `52,7 ms` / Avg `86,8 ms` / P95 `303,0 ms` / Max `303,0 ms`**, `11,51 req/s`, Error `0,00%` | **Pass** | [EV-PF-01-valid-01](evidence/EV-PF-01-valid-01.txt) |
+| **PF-02** | Light Concurrent Load `GET /auth/login.php` | 5 VU bersamaan × 4 iterasi (20 req) | `P95 < 3000 ms`, `Error Rate = 0%` | `HTTP 200` (20/20), **Min `46,0 ms` / Avg `369,4 ms` / P95 `1835,4 ms` / Max `1851,5 ms`**, `9,72 req/s`, Error `0,00%` | **Pass** | [EV-PF-02-valid-01](evidence/EV-PF-02-valid-01.txt) |
+| **PF-03** | Light Concurrent Load `GET /auth/register.php` | 5 VU bersamaan × 4 iterasi (20 req) | `P95 < 3000 ms`, `Error Rate = 0%` | `HTTP 200` (20/20), **Min `48,8 ms` / Avg `218,5 ms` / P95 `951,2 ms` / Max `951,3 ms`**, `18,07 req/s`, Error `0,00%` | **Pass** | [EV-PF-03-valid-01](evidence/EV-PF-03-valid-01.txt) |
+
 ---
 
 ## 7. TEST EVIDENCE (REGISTER PUSAT)
@@ -396,6 +406,9 @@ Seluruh bukti asli tersimpan terpusat di folder [`evidence/`](evidence/) dengan 
 | `EV-API-04-gagal-01` | `API-04` | gagal | log | [EV-API-04-gagal-01.txt](evidence/EV-API-04-gagal-01.txt) | Otomatis via `curl -D -` tanpa cookie | 2026-12-04 22:23 | **ADA** |
 | `EV-API-05-gagal-01` | `API-05` | gagal | response | [EV-API-05-gagal-01.json](evidence/EV-API-05-gagal-01.json) | Otomatis via `curl` (`scripts/test_api.sh`) | 2026-12-04 22:24 | **ADA** |
 | `EV-API-06-valid-01` | `API-06` | valid | response | [EV-API-06-valid-01.json](evidence/EV-API-06-valid-01.json) | Otomatis via `curl` (`scripts/test_api.sh`) | 2026-12-04 22:24 | **ADA** |
+| `EV-PF-01-valid-01` | `PF-01` | valid | log | [EV-PF-01-valid-01.txt](evidence/EV-PF-01-valid-01.txt) | Otomatis via `node scripts/test_performance.js` | 2026-12-05 09:15 | **ADA** |
+| `EV-PF-02-valid-01` | `PF-02` | valid | log | [EV-PF-02-valid-01.txt](evidence/EV-PF-02-valid-01.txt) | Otomatis via `node scripts/test_performance.js` | 2026-12-05 09:15 | **ADA** |
+| `EV-PF-03-valid-01` | `PF-03` | valid | log | [EV-PF-03-valid-01.txt](evidence/EV-PF-03-valid-01.txt) | Otomatis via `node scripts/test_performance.js` | 2026-12-05 09:15 | **ADA** |
 
 ### 7.1 Galeri Bukti Tangkapan Layar (Temuan & Validasi Utama)
 
@@ -442,11 +455,11 @@ Seluruh bukti asli tersimpan terpusat di folder [`evidence/`](evidence/) dengan 
 
 ### 7.2 Hasil Pengecekan Link Bukti (Aturan G)
 Hasil pengecekan otomatis terhadap seluruh link relatif di `LAPORAN_TESTING.md`:
-- **Total seluruh link relatif lokal (bukti, skrip, halaman anggota, referensi):** `122`
-- **Jumlah link ke file di `evidence/` (tabel, register, galeri, bug report):** `106` (mencakup **`43/43`** file unik di folder `evidence/`)
-- **Jumlah file ada:** `122` (**100%**)
+- **Total seluruh link relatif lokal (bukti, skrip, halaman anggota, referensi):** `129`
+- **Jumlah link ke file di `evidence/` (tabel, register, galeri, bug report):** `112` (mencakup **`46/46`** file unik di folder `evidence/`)
+- **Jumlah file ada:** `129` (**100%**)
 - **Jumlah file hilang / link rusak:** `0`
-- **Status verifikasi per halaman anggota & README:** `README.md` (4/4 ada), `01-Gunawan-Wibisono.md` (34/34 ada), `02-Jumigih-Andrian.md` (17/17 ada), `03-Lintang-Nur-Hafsari.md` (11/11 ada).
+- **Status verifikasi per halaman anggota & README:** `README.md` (4/4 ada), `01-Gunawan-Wibisono.md` (38/38 ada), `02-Jumigih-Andrian.md` (17/17 ada), `03-Lintang-Nur-Hafsari.md` (11/11 ada).
 
 ---
 
@@ -500,18 +513,20 @@ Sesuai Aturan Kejujuran #6, temuan berikut berasal dari pembacaan kode sumber da
 | White Box Basis Path (`WB-01` s/d `WB-03`) | 3 | 3 | 3 | 0 | 0 |
 | Automation Playwright (`AT-01` s/d `AT-04`) | 4 | 4 | 4 | 0 | 0 |
 | API AJAX JSON (`API-01` s/d `API-06`) | 6 | 6 | 6 | 0 | 0 |
-| **TOTAL** | **39** | **37** | **35** | **2** | **2** |
+| Performance Light Load (`PF-01` s/d `PF-03`) | 3 | 3 | 3 | 0 | 0 |
+| **TOTAL** | **42** | **40** | **38** | **2** | **2** |
 
-- **Ringkasan Bukti (`evidence/`):** **43 file ADA** (32 PNG asli, 5 JSON asli, 6 TXT asli), **0 bukti perlu diisi manual**.
+- **Ringkasan Bukti (`evidence/`):** **46 file ADA** (32 PNG asli, 5 JSON asli, 9 TXT asli), **0 bukti perlu diisi manual**.
 - **Ringkasan Bug Direproduksi:** **3 bug** (**2 Major**: `BUG-01`, `BUG-02`; **1 Minor**: `BUG-03`), ditambah 3 catatan `DUGAAN (belum direproduksi)`.
 - **Hasil White-Box:** 3/3 independent path `fmtTglSingkat($tgl)` (`V(G) = 3`) lulus **100%**.
 - **Hasil Automation:** 4/4 skenario Playwright keyword-driven (`AT-01` s/d `AT-04`) lulus dalam **12,7 detik**.
+- **Hasil Performance (Light Load):** 3/3 skenario lulus (`0,00%` error rate; Avg Login `86,8 ms`, 5 VU Login P95 `1835,4 ms`, 5 VU Registrasi P95 `951,2 ms`).
 
 ### 10.2 Batasan dan Hal yang Tidak Diuji
 1. Fitur di luar fokus utama (`landing/*`, `admin/laporan.php`, `admin/export.php`, `admin/users.php`) tidak diuji.
 2. `TC-09` (registrasi akun baru + aktivasi email) & `TC-11` (reset password via email) berstatus `TIDAK DIJALANKAN` demi keamanan data server produksi Railway.
 3. White-Box hanya mencakup 1 fungsi kecil (`fmtTglSingkat`), bukan seluruh basis kode.
-4. Load/Stress Testing, kompatibilitas lintas browser (Firefox/Edge/Safari), dan Penetration Testing aktif tidak dijalankan.
+4. Heavy Stress/Spike Testing (beban ratusan/ribuan pengguna serentak), kompatibilitas lintas browser (Firefox/Edge/Safari), dan Penetration Testing aktif tidak dijalankan demi keamanan server produksi.
 5. UAT belum dijalankan oleh pengguna manusia (hanya template pada Bagian 9).
 6. Penerapan ISO/IEC/IEEE 29119-5:2024 berfokus pada spesifikasi keyword, kamus keyword, pemisahan data, dan implementasi library Playwright (`Clause 5`, `6`, `Annex A`), tidak membangun tool/framework enterprise (`Clause 7.4`) maupun pertukaran data antar-vendor (`Clause 8`).
 

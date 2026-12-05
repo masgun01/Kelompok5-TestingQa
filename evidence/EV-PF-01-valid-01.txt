@@ -1,0 +1,13 @@
+=== PERFORMANCE TESTING EXECUTION (PF-01) ===
+Timestamp    : 2026-12-05T02:15:11.811Z
+Node.js      : v22.23.5
+Scenario     : Baseline Response Time halaman Login (1 VU berurutan)
+Endpoint     : GET https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/auth/login.php
+Profile      : 1 Virtual User(s) x 10 iterasi = 10 total request
+Total Waktu  : 0.87 detik
+HTTP Status  : {"200":10}
+Sukses/Gagal : 10 sukses / 0 gagal (Error Rate: 0.00%)
+Response Time: Min=52.7 ms | Avg=86.8 ms | P95=303.0 ms | Max=303.0 ms
+Throughput   : 11.51 req/detik
+Threshold    : Avg < 2000 ms & Error Rate = 0%
+Status       : PASS

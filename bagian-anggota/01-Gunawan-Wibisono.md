@@ -1,6 +1,6 @@
 # Bagian 1 — Gunawan Wibisono (231011400057)
 
-> **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, API Testing AJAX JSON, & Konsultasi QA  
+> **Peran:** Test Plan, Penerapan ISO/IEC/IEEE 29119-5:2024, Black-Box Autentikasi & Otorisasi, White-Box Basis Path, Automation Testing Playwright, API Testing AJAX JSON, Performance Testing Light Load, & Konsultasi QA  
 > **Laporan Lengkap:** [LAPORAN_TESTING.md](../LAPORAN_TESTING.md) • **Kembali:** [README.md](../README.md)
 
 ---
@@ -13,7 +13,8 @@
 | White Box Basis Path (`WB-01..03` — `fmtTglSingkat`) | 3 | 3 | 3 | 0 | 0 | 3 file |
 | Automation Playwright Keyword-Driven (`AT-01..04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
 | API Testing AJAX JSON (`API-01..06`) | 6 | 6 | 6 | 0 | 0 | 6 file |
-| **TOTAL BAGIAN GUNAWAN** | **24** | **22** | **22** | **0** | **2** | **23 file** |
+| Performance Testing Light Load (`PF-01..03`) | 3 | 3 | 3 | 0 | 0 | 3 file |
+| **TOTAL BAGIAN GUNAWAN** | **27** | **25** | **25** | **0** | **2** | **26 file** |
 
 ---
 
@@ -87,5 +88,17 @@ Dijalankan langsung terhadap server Railway menggunakan `curl` via [`scripts/tes
 
 ---
 
-## 7. Catatan Bug yang Ditemukan di Bagian Ini
+## 7. Performance Testing — Response Time & Light Load (3 Test Case)
+
+Dijalankan langsung terhadap server Railway memakai [`scripts/test_performance.js`](../scripts/test_performance.js) (`node scripts/test_performance.js`, tanpa install library tambahan, beban aman maks 5 virtual users bersamaan).
+
+| ID | Skenario & Endpoint | Beban Uji | Hasil Aktual | Status | Bukti |
+|---|---|---|---|---|---|
+| **PF-01** | Baseline Response Time `GET /auth/login.php` | 1 VU × 10 req | `HTTP 200` (10/10), **Avg `86,8 ms`**, P95 `303,0 ms`, `11,51 req/s`, Error `0%` | **Pass** | [EV-PF-01-valid-01](../evidence/EV-PF-01-valid-01.txt) |
+| **PF-02** | Light Load `GET /auth/login.php` | 5 VU × 4 req (20 req) | `HTTP 200` (20/20), Avg `369,4 ms`, **P95 `1835,4 ms`**, `9,72 req/s`, Error `0%` | **Pass** | [EV-PF-02-valid-01](../evidence/EV-PF-02-valid-01.txt) |
+| **PF-03** | Light Load `GET /auth/register.php` | 5 VU × 4 req (20 req) | `HTTP 200` (20/20), Avg `218,5 ms`, **P95 `951,2 ms`**, `18,07 req/s`, Error `0%` | **Pass** | [EV-PF-03-valid-01](../evidence/EV-PF-03-valid-01.txt) |
+
+---
+
+## 8. Catatan Bug yang Ditemukan di Bagian Ini
 - **`BUG-03` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).
