@@ -32,7 +32,7 @@ Repository resmi dokumentasi, skrip uji, dan bukti eksekusi  aplikasi **PPDB SLB
 
 ---
 
-## Struktur Repository (Ringkas & Terpusat)
+## Struktur Repository 
 
 ```text
 Kelompok5-TestingQa/
