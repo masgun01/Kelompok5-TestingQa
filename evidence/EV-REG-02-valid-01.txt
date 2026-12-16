@@ -1,0 +1,15 @@
+=== REGRESSION TEST EVIDENCE: REG-02 ===
+Judul      : Regresi Proteksi Halaman User & Admin Tanpa Sesi Login
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb
+Waktu (UTC): 2026-12-12T02:16:38.917Z
+Status     : PASS
+
+Detail Pengecekan:
+1. [PASS] /user/dashboard.php -> HTTP 302 (Location: ../auth/login.php) [55.9 ms]
+2. [PASS] /user/formulir.php -> HTTP 302 (Location: ../auth/login.php) [56.4 ms]
+3. [PASS] /user/upload-berkas.php -> HTTP 302 (Location: ../auth/login.php) [63.7 ms]
+4. [PASS] /user/pengumuman.php -> HTTP 302 (Location: ../auth/login.php) [56.5 ms]
+5. [PASS] /user/daftar-ulang.php -> HTTP 302 (Location: ../auth/login.php) [56.2 ms]
+6. [PASS] /admin/dashboard.php -> HTTP 302 (Location: ../auth/login.php) [51.6 ms]
+7. [PASS] /admin/verifikasi.php -> HTTP 302 (Location: ../auth/login.php) [52.7 ms]
+8. [PASS] /admin/pengumuman.php -> HTTP 302 (Location: ../auth/login.php) [52.7 ms]

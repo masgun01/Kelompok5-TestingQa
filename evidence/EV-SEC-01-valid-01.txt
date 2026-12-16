@@ -1,0 +1,15 @@
+=== SECURITY TEST EVIDENCE: SEC-01 ===
+Kategori   : Broken Access Control (Akses Halaman Privat Tanpa Sesi)
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb
+Waktu (UTC): 2026-12-12T02:16:47.630Z
+Status     : PASS
+
+1. [PASS] /user/dashboard.php -> HTTP 302 (Location: ../auth/login.php)
+2. [PASS] /user/formulir.php -> HTTP 302 (Location: ../auth/login.php)
+3. [PASS] /user/upload-berkas.php -> HTTP 302 (Location: ../auth/login.php)
+4. [PASS] /user/pengumuman.php -> HTTP 302 (Location: ../auth/login.php)
+5. [PASS] /user/daftar-ulang.php -> HTTP 302 (Location: ../auth/login.php)
+6. [PASS] /admin/dashboard.php -> HTTP 302 (Location: ../auth/login.php)
+7. [PASS] /admin/verifikasi.php -> HTTP 302 (Location: ../auth/login.php)
+8. [PASS] /admin/detail-pendaftar.php?id=28 -> HTTP 302 (Location: ../auth/login.php)
+9. [PASS] /admin/pengumuman.php -> HTTP 302 (Location: ../auth/login.php)

@@ -1,0 +1,16 @@
+=== SECURITY TEST EVIDENCE: SEC-04 ===
+Kategori   : Security Misconfiguration (HTTP Security Headers & Info Disclosure)
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/auth/login.php
+Waktu (UTC): 2026-12-12T02:16:47.630Z
+Status     : FAIL (Temuan: BUG-04)
+
+Security Headers:
+- strict-transport-security: MISSING
+- x-frame-options: MISSING
+- x-content-type-options: MISSING
+- content-security-policy: MISSING
+- referrer-policy: MISSING
+
+Information Disclosure Headers:
+- x-powered-by: PHP/8.2.36
+- server: railway-hikari

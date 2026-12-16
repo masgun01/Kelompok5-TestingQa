@@ -12,9 +12,11 @@
 | Black Box Autentikasi & Otorisasi (`TC-01..03`, `TC-05..11`, `TC-25`) | 11 | 9 | 9 | 0 | 2 | 9 file |
 | White Box Basis Path (`WB-01..03` — `fmtTglSingkat`) | 3 | 3 | 3 | 0 | 0 | 3 file |
 | Automation Playwright Keyword-Driven (`AT-01..04`) | 4 | 4 | 4 | 0 | 0 | 5 file |
+| Regression Smoke & Guard (`REG-01..03`) | 3 | 3 | 3 | 0 | 0 | 3 file |
 | API Testing AJAX JSON (`API-01..06`) | 6 | 6 | 6 | 0 | 0 | 6 file |
 | Performance Testing Light Load (`PF-01..03`) | 3 | 3 | 3 | 0 | 0 | 3 file |
-| **TOTAL BAGIAN GUNAWAN** | **27** | **25** | **25** | **0** | **2** | **26 file** |
+| Security Testing Pasif (`SEC-01..05`) | 5 | 5 | 2 | 3 | 0 | 5 file |
+| **TOTAL BAGIAN GUNAWAN** | **35** | **33** | **30** | **3** | **2** | **34 file** |
 
 ---
 
@@ -23,7 +25,7 @@
 2. **Penerapan ISO/IEC/IEEE 29119-5:2024 (*Keyword-Driven Testing*):**
    - Standar acuan: [29119-5-2024.pdf](../referensi/29119-5-2024.pdf)
    - Pemetaan proses desain `TD1–TD4` (`Clause 6.6`), Kamus Keyword seragam (`Clause 6.2`, `Annex A`), pemisahan *Simple*, *Composite/Domain*, & *Verification Keyword* (`Clause 5.2–5.3`), serta pemisahan data uji (`Clause 5.4`, `6.4`).
-3. **Catatan Konsultasi Ahli QA:** [Konsultasi_Testing_Ahli_QA_Kelompok5.docx](../referensi/Konsultasi_Testing_Ahli_QA_Kelompok5.docx)
+3. **Catatan Konsultasi Ahli QA:** [Balasan Dokumen Konsul Testing QA - Web PPDB.pdf](../referensi/Balasan%20Dokumen%20Konsul%20Testing%20QA%20-%20Web%20PPDB.pdf)
 
 ---
 
@@ -100,5 +102,33 @@ Dijalankan langsung terhadap server Railway memakai [`scripts/test_performance.j
 
 ---
 
-## 8. Catatan Bug yang Ditemukan di Bagian Ini
+## 8. Regression Testing — Smoke & Critical Guard (3 Test Case)
+
+Dijalankan via [`scripts/test_regression.js`](../scripts/test_regression.js) (`node scripts/test_regression.js`) melengkapi regresi UI Playwright (`AT-01..04`).
+
+| ID | Skenario Regresi | Hasil Aktual | Status | Bukti |
+|---|---|---|---|---|
+| **REG-01** | Ketersediaan Halaman Publik & Autentikasi (4 rute) | 4/4 rute merespons `HTTP 200` normal | **Pass** | [EV-REG-01-valid-01](../evidence/EV-REG-01-valid-01.txt) |
+| **REG-02** | Proteksi 8 Halaman Privat User & Admin Tanpa Login | 8/8 halaman mengembalikan `HTTP 302` → `auth/login.php` | **Pass** | [EV-REG-02-valid-01](../evidence/EV-REG-02-valid-01.txt) |
+| **REG-03** | Proteksi 2 Endpoint AJAX Admin Tanpa Autentikasi | 2/2 endpoint mengembalikan `HTTP 302` → `../auth/login.php` | **Pass** | [EV-REG-03-valid-01](../evidence/EV-REG-03-valid-01.txt) |
+
+---
+
+## 9. Security Testing — Pasif Non-Destruktif (5 Test Case)
+
+Dijalankan via [`scripts/test_security.js`](../scripts/test_security.js) (`node scripts/test_security.js`).
+
+| ID | Kategori OWASP / Aspek Keamanan | Hasil Aktual | Status | Bukti |
+|---|---|---|---|---|
+| **SEC-01** | Broken Access Control (9 Halaman Privat Tanpa Sesi) | 9/9 halaman mengembalikan `HTTP 302` → `auth/login.php` | **Pass** | [EV-SEC-01-valid-01](../evidence/EV-SEC-01-valid-01.txt) |
+| **SEC-02** | Broken Access Control (Endpoint AJAX Admin Tanpa Sesi) | 2/2 endpoint mengembalikan `HTTP 302` → `../auth/login.php` | **Pass** | [EV-SEC-02-valid-01](../evidence/EV-SEC-02-valid-01.txt) |
+| **SEC-03** | Sensitive Data Exposure (`assets/uploads/` & Directory Listing) | Directory listing `403`, namun file pribadi terbuka publik `HTTP 200` (`BUG-02` Major) | **Fail** | [EV-SEC-03-gagal-01](../evidence/EV-SEC-03-gagal-01.txt) |
+| **SEC-04** | Security Misconfiguration (Security Headers & `X-Powered-By`) | 5 header keamanan `MISSING` & `x-powered-by: PHP/8.2.36` terekspos (`BUG-04` Minor) | **Fail** | [EV-SEC-04-gagal-01](../evidence/EV-SEC-04-gagal-01.txt) |
+| **SEC-05** | Session Management (Cookie `PHPSESSID` Flags) | `Set-Cookie` tanpa `HttpOnly`, `Secure`, maupun `SameSite` (`BUG-05` Minor) | **Fail** | [EV-SEC-05-gagal-01](../evidence/EV-SEC-05-gagal-01.txt) |
+
+---
+
+## 10. Catatan Bug yang Ditemukan di Bagian Ini
 - **`BUG-03` (Minor):** Halaman `auth/login.php?logout=success` tidak menampilkan pesan konfirmasi logout (bukti: [EV-TC-05-valid-01](../evidence/EV-TC-05-valid-01.png)).
+- **`BUG-04` (Minor):** Header keamanan HTTP belum terpasang & `x-powered-by: PHP/8.2.36` terekspos (bukti: [EV-SEC-04-gagal-01](../evidence/EV-SEC-04-gagal-01.txt)).
+- **`BUG-05` (Minor):** Cookie sesi `PHPSESSID` belum menggunakan flag `HttpOnly`, `Secure`, dan `SameSite` (bukti: [EV-SEC-05-gagal-01](../evidence/EV-SEC-05-gagal-01.txt)).

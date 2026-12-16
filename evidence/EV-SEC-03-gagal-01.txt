@@ -1,0 +1,8 @@
+=== SECURITY TEST EVIDENCE: SEC-03 ===
+Kategori   : Sensitive Data Exposure (Akses Publik Berkas Pendaftar)
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb
+Waktu (UTC): 2026-12-12T02:16:47.630Z
+Status     : FAIL (Temuan: BUG-02)
+
+1. [FAIL] HEAD https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/assets/uploads/28_foto_siswa_1796398132.jpg -> HTTP 200 (image/jpeg, 2000000 bytes)
+2. [PASS] GET https://ppdb-slbsanadharma.up.railway.app/ppdb-slb/assets/uploads/ (Directory Listing) -> HTTP 403 (Index of exposed: false)

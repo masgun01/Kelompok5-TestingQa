@@ -1,0 +1,11 @@
+=== REGRESSION TEST EVIDENCE: REG-01 ===
+Judul      : Regresi Ketersediaan Halaman Publik & Autentikasi
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb
+Waktu (UTC): 2026-12-12T02:16:38.345Z
+Status     : PASS
+
+Detail Pengecekan:
+1. [PASS] / -> HTTP 302 (Location: landing/index.php) [340.3 ms]
+2. [PASS] /auth/login.php -> HTTP 200 [89.5 ms]
+3. [PASS] /auth/register.php -> HTTP 200 [71.1 ms]
+4. [PASS] /auth/forgot-password.php -> HTTP 200 [59.1 ms]

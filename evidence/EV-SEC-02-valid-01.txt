@@ -1,0 +1,8 @@
+=== SECURITY TEST EVIDENCE: SEC-02 ===
+Kategori   : Broken Access Control (Endpoint AJAX Admin Tanpa Autentikasi)
+Target     : https://ppdb-slbsanadharma.up.railway.app/ppdb-slb
+Waktu (UTC): 2026-12-12T02:16:47.630Z
+Status     : PASS
+
+1. [PASS] POST /admin/detail-pendaftar.php?id=28 -> HTTP 302 (Location: ../auth/login.php)
+2. [PASS] GET /admin/verifikasi.php?action=terima&id=28 -> HTTP 302 (Location: ../auth/login.php)

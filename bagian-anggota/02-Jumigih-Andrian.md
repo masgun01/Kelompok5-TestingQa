@@ -42,5 +42,5 @@ Seluruh 2 bug **Major** dalam laporan berasal dari pengujian alur User dan telah
 
 ---
 
-## 4. Template UAT (User Acceptance Testing)
-Sesuai aturan kejujuran QA, UAT harus dilakukan oleh pengguna nyata (calon orang tua/wali dan petugas PPDB SLB Sana Dharma), sehingga kolom hasil dibiarkan kosong di [Bagian 9 — Template UAT](../LAPORAN_TESTING.md#9-uat-template-saja--koordinator-jumigih-andrian).
+## 4. Dokumen UAT (User Acceptance Testing)
+Sesuai aturan kejujuran QA, UAT harus dilakukan oleh pengguna nyata (calon orang tua/wali dan petugas PPDB SLB Sana Dharma), sehingga kolom hasil dan tanda tangan dibiarkan kosong di [Bagian 9 — User Acceptance Testing (UAT)](../LAPORAN_TESTING.md#9-user-acceptance-testing-uat--koordinator-jumigih-andrian) yang kini mencakup tujuan, kriteria penerimaan, daftar peserta, skenario lengkap Wali Murid (`UAT-U01..06` termasuk aksesibilitas SLB), skenario Admin (`UAT-A01..04`), dan Berita Acara Persetujuan UAT.
